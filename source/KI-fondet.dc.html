@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:#0e1d2e}
+[data-en]{display:none}
+.lng-en [data-no]{display:none}
+.lng-en [data-en]{display:inline}
+.lng-en [data-en-block]{display:block}
+.btnNo{background:#356a9f;color:#f3efe6}
+.btnEn{background:transparent;color:#86a0b6}
+.lng-en .btnNo{background:transparent;color:#86a0b6}
+.lng-en .btnEn{background:#356a9f;color:#f3efe6}
+section[id]{scroll-margin-top:74px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:3px;background:#234058;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#c19a4b;cursor:pointer;border:2px solid #0e1d2e}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#c19a4b;cursor:pointer;border:2px solid #0e1d2e}
+a{color:inherit}
+@keyframes kfGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes kfGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes kfFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="app {{ langClass }}" style="background:#0e1d2e;color:#c4d2df;font-family:'IBM Plex Sans',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased">
+
+  <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0e1d2e"/><text x="50" y="50" dy=".36em" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" fill="#c19a4b" letter-spacing="-1">KI</text></svg></template>
+
+  <!-- ===== STICKY NAV ===== -->
+  <div style="position:sticky;top:0;z-index:50;background:rgba(11,22,34,.86);backdrop-filter:blur(10px);border-bottom:1px solid #1d3550">
+    <div style="max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 36px">
+      <a href="#topp" style="font-family:'IBM Plex Serif',serif;font-weight:600;font-size:19px;color:#f3efe6;text-decoration:none;letter-spacing:.01em">KI-fondet</a>
+      <div style="display:flex;gap:26px;align-items:center;font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;color:#9fb4c6">
+        <a href="#del1" style="text-decoration:none"><span data-no>Forsikring</span><span data-en>Insurance</span></a>
+        <a href="#del2" style="text-decoration:none"><span data-no>Markedssvikt</span><span data-en>Market failure</span></a>
+        <a href="#del3" style="text-decoration:none"><span data-no>Utforming</span><span data-en>Design</span></a>
+        <a href="#kilder" style="text-decoration:none;color:#6f8499"><span data-no>Kilder</span><span data-en>Sources</span></a>
+        <div style="display:flex;border:1px solid #294a66;border-radius:3px;overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em">
+          <button class="btnNo" onClick="{{ setNo }}" style="border:0;padding:7px 12px;cursor:pointer;font:inherit">NO</button>
+          <button class="btnEn" onClick="{{ setEn }}" style="border:0;border-left:1px solid #294a66;padding:7px 12px;cursor:pointer;font:inherit">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <div id="topp" style="max-width:1180px;margin:0 auto;padding:84px 36px 56px;position:relative">
+    <div style="position:absolute;top:84px;right:36px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:#5e7488;text-align:right;line-height:1.9">17.06.2026<br><span style="color:#7fb0d6">ki-fondet.no</span></div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.2em;color:#c19a4b;text-transform:uppercase;margin-bottom:30px;animation:kfFadeUp .6s ease forwards"><span data-no>Arbeidsnotat</span><span data-en>Working paper</span> · Andreas Ravndal Kostøl &amp; Fabian Nøst Harang</div>
+    <h1 style="font-family:'IBM Plex Serif',serif;font-size:116px;font-weight:600;color:#f3efe6;margin:0;letter-spacing:-.025em;line-height:.92;animation:kfFadeUp .6s ease .05s forwards">KI-fondet</h1>
+    <p style="font-family:'IBM Plex Serif',serif;font-size:30px;font-weight:400;font-style:italic;color:#9fb4c6;margin:26px 0 0;max-width:820px;line-height:1.32;animation:kfFadeUp .6s ease .1s forwards"><span data-no>En forsikring for europeisk suveren intelligens</span><span data-en>An insurance policy for European sovereign intelligence</span></p>
+    <div style="height:1px;background:linear-gradient(90deg,#c19a4b,#294a66 55%,transparent);margin:44px 0 36px;animation:kfFadeUp .6s ease .15s forwards"></div>
+    <p style="font-size:19px;line-height:1.75;color:#c4d2df;max-width:880px;margin:0;animation:kfFadeUp .6s ease .2s forwards">
+      <span data-no><strong style="color:#f3efe6;font-weight:600">Sammendrag.</strong> Vi foreslår et norsk KI-fond som bygger europeisk kapasitet i regnekraft, modeller og kritisk KI-infrastruktur. Begrunnelsen er ikke at staten skal plukke vinnere, men at KI er i ferd med å bli en strategisk innsatsfaktor for økonomi, forskning, forvaltning og sikkerhet. Når Europa mangler egen kapasitet, øker sårbarheten for pris, tilgang og prioriteringer satt av amerikanske og kinesiske aktører. Fondet bør derfor forstås som en <span style="color:#f3efe6;border-bottom:2px solid #c19a4b;padding-bottom:1px">forsikring mot strategisk avhengighet</span>, men utformes som en investering med avkastningsmål, privat medinvestering, krav om at pengene faktisk utløser ny privat kapital og kapasitet som ellers ikke ville kommet, og profesjonell forvaltning på armlengdes avstand. En første fase kan starte mindre inngripende innenfor handlingsregelen, ved å bruke deler av rommet mellom årets anslåtte fondsbruk på 2,7 prosent og treprosentsbanen, før et større separat mandat eventuelt vurderes.</span>
+      <span data-en><strong style="color:#f3efe6;font-weight:600">Summary.</strong> We propose a Norwegian AI fund that builds European capacity in compute, models and critical AI infrastructure. The rationale is not that the state should pick winners, but that AI is becoming a strategic input for the economy, research, government and security. When Europe lacks its own capacity, the vulnerability to price, access and priorities set by American and Chinese actors increases. The fund should therefore be understood as <span style="color:#f3efe6;border-bottom:2px solid #c19a4b;padding-bottom:1px">insurance against strategic dependence</span>, but designed as an investment with a return target, private co-investment, a requirement that the money actually triggers new private capital and capacity that would not otherwise have come, and professional management at arm's length from politics. A first phase can start less intrusively within the fiscal rule, by using part of the room between this year's projected fund spending of 2.7 percent and the three-percent path, before a larger separate mandate is eventually considered.</span>
+    </p>
+  </div>
+
+  <!-- hero photo band: oil -> compute -->
+  <div style="position:relative;height:360px;overflow:hidden;border-top:1px solid #1d3550;border-bottom:1px solid #1d3550;margin-bottom:8px">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(11,22,34,.95),rgba(14,29,46,.5) 52%,rgba(14,29,46,.74)),url('https://images.unsplash.com/photo-1648555394313-494797ad48fc?w=1900&q=72&auto=format&fit=crop');background-size:cover;background-position:center 42%"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 36px 40px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.2em;color:#c19a4b;text-transform:uppercase;margin-bottom:12px"><span data-no>Fra olje til regnekraft</span><span data-en>From oil to compute</span></div>
+      <div style="font-family:'IBM Plex Serif',serif;font-size:34px;font-weight:500;color:#f3efe6;max-width:680px;line-height:1.24"><span data-no>Vi forvaltet oljen for kommende generasjoner. Den neste suvereniteten handler om regnekraft.</span><span data-en>We managed the oil for generations to come. The next sovereignty is about compute.</span></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#7c8c9c;margin-top:16px">Foto: Ben Wicks / Unsplash — <span data-no>Nordsjøen</span><span data-en>North Sea</span></div>
+    </div>
+  </div>
+
+  <!-- ============================= DEL 1 ============================= -->
+  <section id="del1" style="max-width:920px;margin:0 auto;padding:70px 36px 0">
+    <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:14px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#c19a4b">Del 1</span>
+      <div style="flex:1;height:1px;background:#1d3550"></div>
+    </div>
+    <h2 style="font-family:'IBM Plex Serif',serif;font-size:46px;font-weight:600;color:#f3efe6;margin:0 0 8px;letter-spacing:-.02em;line-height:1.06"><span data-no>Hvorfor trenger vi det? Forsikring.</span><span data-en>Why do we need it? Insurance.</span></h2>
+
+    <!-- 1.1 -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">1.1</span><span data-no>Vi er i ferd med å miste vår suverene intelligens</span><span data-en>We are about to lose our sovereign intelligence</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Kunstig intelligens er på vei inn som innsatsfaktor i saksbehandling, helse, forskning, forsvar, næringsliv og utdanning. Når beslutningsverktøyene i kritiske samfunnsfunksjoner leveres av en håndfull amerikanske og kinesiske selskaper, blir tilgang, vilkår og prioritet noe andre bestemmer. Det er en sårbarhet på linje med kraft, mat og betalingssystemer, og den bør håndteres som beredskap.</span><span data-en>Artificial intelligence is entering as an input in casework, health, research, defence, business and education. When the decision tools in critical public functions are supplied by a handful of American and Chinese companies, access, terms and priority become something others decide. It is a vulnerability on a par with power, food and payment systems, and it should be handled as preparedness.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Et godt argument for inngrep må begynne med en ærlig erkjennelse av usikkerheten. Vi vet ikke om det verste utfallet inntreffer. Men vi kan identifisere noen alvorlige utfall som er relevante nok til å behandles som beredskapsrisiko. Økonomisk må europeisk verdiskaping i økende grad leie sin viktigste innsatsfaktor fra utlandet, til priser og betingelser vi ikke kontrollerer. Militært blir forsvar og etterretning avhengig av modeller, brikker og infrastruktur som kan strupes i en krise. Og teknologisk forvitrer talent, data og kompetanse hjemme fordi de beste miljøene og lønningene finnes andre steder, en innlåsing som er vanskelig å reversere.</span><span data-en>A good argument for intervention must begin with an honest acknowledgement of uncertainty. We do not know whether the worst outcome occurs. But we can identify some serious outcomes relevant enough to be treated as preparedness risk. Economically, European value creation must increasingly rent its most important input from abroad, at prices and terms we do not control. Militarily, defence and intelligence become dependent on models, chips and infrastructure that can be choked off in a crisis. And technologically, talent, data and expertise erode at home because the best environments and salaries are found elsewhere — a lock-in that is hard to reverse.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Forsikring forutsetter ikke at vi tror huset brenner. Vi betaler en premie fordi konsekvensen av brann er stor nok til å forsvare den selv når sannsynligheten er lav. Det er logikken her.</span><span data-en>Insurance does not presuppose that we believe the house is burning. We pay a premium because the consequence of fire is large enough to justify it even when the probability is low. That is the logic here.</span></p>
+
+    <!-- 1.2 -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">1.2</span><span data-no>Analogien: vi forsikrer allerede matjorda</span><span data-en>The analogy: we already insure our farmland</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Norge driver allerede en storstilt forsikringsordning av akkurat denne typen, nemlig jordbruket. Vi kan importere mat billigere enn vi kan dyrke den selv, og italiensk jord gir mer og bedre mat per krone enn norsk. Likevel holder vi liv i norsk matproduksjon, fordi matsikkerhet ikke kan kjøpes i spotmarkedet den dagen verden strammer seg til.</span><span data-en>Norway already runs a large-scale insurance scheme of exactly this kind: agriculture. We can import food more cheaply than we can grow it ourselves, and Italian soil yields more and better food per krone than Norwegian. Yet we keep Norwegian food production alive, because food security cannot be bought on the spot market the day the world tightens.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 28px"><span data-no>Tallene er store og økende. De statlige overføringene over jordbruksavtalen (kap. 1150 i statsbudsjettet) nærmer seg nå 30 milliarder kroner i året, og de har vokst kraftig etter 2021.</span><span data-en>The figures are large and growing. State transfers under the agricultural agreement (ch. 1150 of the national budget) now approach NOK 30 billion a year, and they have grown sharply since 2021.</span></p>
+
+    <!-- FIG 1 jordbruk -->
+    <figure style="margin:0 0 14px;background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 28px">
+      <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#7c8c9c;text-transform:uppercase;margin-bottom:4px"><span data-no>Figur 1 · statlige overføringer til jordbruket (kap. 1150)</span><span data-en>Figure 1 · state transfers to agriculture (ch. 1150)</span></figcaption>
+      <div style="font-family:'IBM Plex Serif',serif;font-size:21px;color:#f3efe6;margin-bottom:26px"><span data-no>Mot 30 mrd. i året — og brattere etter 2021</span><span data-en>Towards NOK 30bn a year — and steeper after 2021</span></div>
+      <div style="display:flex;align-items:flex-end;gap:0;height:200px;border-bottom:1px solid #234058;position:relative">
+        <div style="position:absolute;left:0;top:0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#5e7488">≈ 30 mrd.</div>
+        <div style="position:absolute;left:0;top:50%;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#5e7488">≈ 15</div>
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="width:100%;height:100%">
+          <defs><linearGradient id="jbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#356a9f" stop-opacity=".55"/><stop offset="1" stop-color="#356a9f" stop-opacity="0"/></linearGradient></defs>
+          <polygon points="0,119.4 37.5,117.5 75,113.8 112.5,111.3 150,110.6 187.5,110.6 225,110 262.5,106.9 300,105.6 337.5,100.6 375,95.6 412.5,94.4 450,70.6 487.5,49.4 525,29.4 562.5,19.4 600,14.4 600,200 0,200" fill="url(#jbg)"/>
+          <polyline points="0,119.4 37.5,117.5 75,113.8 112.5,111.3 150,110.6 187.5,110.6 225,110 262.5,106.9 300,105.6 337.5,100.6 375,95.6 412.5,94.4 450,70.6 487.5,49.4 525,29.4 562.5,19.4 600,14.4" fill="none" stroke="#7fb0d6" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+          <line x1="412.5" y1="0" x2="412.5" y2="200" stroke="#c19a4b" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#5e7488;margin-top:8px"><span>2010</span><span style="color:#c19a4b">2021</span><span>2026</span></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:14px;line-height:1.5"><span data-no>Kilde: Prop. 1 S (LMD), regjeringen.no. Tall i mrd. kroner, mest endelige tilgjengelige tall per år.</span><span data-en>Source: Prop. 1 S (Ministry of Agriculture and Food), regjeringen.no. Figures in NOK billion, most final figures available per year.</span></div>
+    </figure>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>I tillegg kommer skjermingsstøtte gjennom importvern, som ikke står på statsbudsjettet. Målt med OECDs <em>Producer Support Estimate</em> utgjorde samlet støtte 47 % av brutto produksjonsinntekt i jordbruket (snitt 2022 til 2024), blant de tre høyeste i hele OECD-området [OECD, <em>Agricultural Policy Monitoring and Evaluation 2025</em>]. Den offisielle begrunnelsen er beredskap. Selvforsyningsgraden (fôrkorrigert) er om lag 39 %, og Stortinget har satt et mål om 50 % av hensyn til matberedskap [Meld. St. 11 (2023–2024)].</span><span data-en>In addition comes border-protection support, which does not appear in the national budget. Measured by the OECD's <em>Producer Support Estimate</em>, total support amounted to 47% of gross production income in agriculture (average 2022 to 2024), among the three highest in the entire OECD area [OECD, <em>Agricultural Policy Monitoring and Evaluation 2025</em>]. The official justification is preparedness. The self-sufficiency rate (feed-corrected) is about 39%, and the Storting has set a target of 50% for food preparedness [Meld. St. 11 (2023–2024)].</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Norsk jord er ikke like produktiv som italiensk. Vi betaler likevel for å holde den fruktbar, slik at evnen finnes den dagen vi trenger den.</span><span data-en>Norwegian soil is not as productive as Italian. We pay nonetheless to keep it fertile, so that the capacity exists the day we need it.</span></p>
+
+    <!-- 1.3 NPV -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">1.3</span><span data-no>Hva er den diskonterte nåverdien av denne forsikringskostnaden?</span><span data-en>What is the discounted present value of this insurance cost?</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 28px"><span data-no>En årlig forpliktelse på rundt 30 mrd. kroner er ingen engangsutgift. Den er en evig strøm. Verdien i dag, nåverdien, finner vi ved å diskontere strømmen med en realrente. Bruker vi Oljefondets forventede realavkastning på 3 % (handlingsregelen), blir regnestykket slående.</span><span data-en>An annual commitment of around NOK 30 billion is not a one-off expense. It is a perpetual stream. Its value today, the present value, is found by discounting the stream with a real interest rate. Using the Oil Fund's expected real return of 3% (the fiscal rule), the calculation is striking.</span></p>
+
+    <!-- NPV CALCULATOR -->
+    <div style="background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px;margin-bottom:14px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#c19a4b;text-transform:uppercase;margin-bottom:22px"><span data-no>Interaktiv · forsikringspremiens nåverdi</span><span data-en>Interactive · present value of the insurance premium</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;align-items:center">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:#9fb4c6;margin-bottom:10px"><span><span data-no>Årlig forpliktelse</span><span data-en>Annual commitment</span></span><span style="font-family:'IBM Plex Mono',monospace;color:#f3efe6">{{ npvAnnualLbl }} mrd.</span></div>
+          <input type="range" min="10" max="60" step="0.1" value="{{ npvAnnual }}" onInput="{{ setNpvAnnual }}" style="width:100%">
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:#9fb4c6;margin:22px 0 10px"><span><span data-no>Realrente</span><span data-en>Real interest rate</span></span><span style="font-family:'IBM Plex Mono',monospace;color:#f3efe6">{{ npvRateLbl }} %</span></div>
+          <input type="range" min="1" max="5" step="0.1" value="{{ npvRate }}" onInput="{{ setNpvRate }}" style="width:100%">
+        </div>
+        <div style="display:flex;gap:18px">
+          <div style="flex:1;background:#0e1d2e;border:1px solid #234058;border-radius:4px;padding:22px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:#7c8c9c;text-transform:uppercase;margin-bottom:10px"><span data-no>Nåverdi · evig strøm</span><span data-en>Present value · perpetuity</span></div>
+            <div style="font-family:'IBM Plex Serif',serif;font-size:38px;font-weight:600;color:#7fb0d6;line-height:1">{{ npvPerp }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:6px">mrd. NOK</div>
+          </div>
+          <div style="flex:1;background:#0e1d2e;border:1px solid #234058;border-radius:4px;padding:22px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:#7c8c9c;text-transform:uppercase;margin-bottom:10px"><span data-no>Nåverdi · 30 år</span><span data-en>Present value · 30 years</span></div>
+            <div style="font-family:'IBM Plex Serif',serif;font-size:38px;font-weight:600;color:#c19a4b;line-height:1">{{ npv30 }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:6px">mrd. NOK</div>
+          </div>
+        </div>
+      </div>
+      <!-- canonical table -->
+      <table style="width:100%;border-collapse:collapse;margin-top:28px;font-size:14px">
+        <thead><tr style="border-bottom:1px solid #294a66">
+          <th style="text-align:left;padding:9px 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#7c8c9c;font-weight:500;text-transform:uppercase"><span data-no>Realrente</span><span data-en>Real rate</span></th>
+          <th style="text-align:left;padding:9px 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#7c8c9c;font-weight:500;text-transform:uppercase"><span data-no>Nåverdi, evig strøm (mrd. NOK)</span><span data-en>PV, perpetuity (NOK bn)</span></th>
+          <th style="text-align:right;padding:9px 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#7c8c9c;font-weight:500;text-transform:uppercase"><span data-no>Nåverdi, 30 år (mrd. NOK)</span><span data-en>PV, 30 years (NOK bn)</span></th>
+        </tr></thead>
+        <tbody style="font-family:'IBM Plex Mono',monospace;color:#bccadb">
+          <tr style="border-bottom:1px solid #1d3550"><td style="padding:10px 8px">2 %</td><td style="padding:10px 8px">1 485</td><td style="padding:10px 8px;text-align:right">665</td></tr>
+          <tr style="border-bottom:1px solid #1d3550;background:#16304a"><td style="padding:10px 8px;color:#f3efe6">3 %</td><td style="padding:10px 8px;color:#f3efe6">990</td><td style="padding:10px 8px;text-align:right;color:#f3efe6">582</td></tr>
+          <tr><td style="padding:10px 8px">4 %</td><td style="padding:10px 8px">742</td><td style="padding:10px 8px;text-align:right">514</td></tr>
+        </tbody>
+      </table>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:14px"><span data-no>Tabell 1 · Nåverdi av jordbruksstøtten som forsikringspremie, ved ulike realrenter.</span><span data-en>Table 1 · Present value of agricultural support as an insurance premium, at different real rates.</span></div>
+    </div>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>Med 3 % realrente har forsikringen vi allerede har tegnet på matjorda en nåverdi på om lag 990 milliarder kroner, nesten dobbelt så mye som det foreslåtte KI-fondet. Samfunnet har altså for lengst akseptert å binde opp en formue av denne størrelsen for matberedskap. I det lyset er et engangsfond på 500 mrd. til KI-beredskap en moderat premie, og fondet beholder dessuten sin verdi.</span><span data-en>At a 3% real rate, the insurance we have already taken out on farmland has a present value of about NOK 990 billion — almost twice the proposed AI fund. Society has thus long since accepted tying up a fortune of this size for food preparedness. In that light, a one-off fund of NOK 500 billion for AI preparedness is a moderate premium — and the fund also retains its value.</span></p>
+
+    <!-- 1.4 labs -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">1.4</span><span data-no>Det avgjørende skillet: et fond har en oppside</span><span data-en>The decisive distinction: a fund has an upside</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Her skiller forslaget seg prinsipielt fra jordbrukssubsidiene. Jordbruksstøtten er en utgift, og pengene er borte når de er brukt. Et KI-fond er en investering. Kapitalen byttes fra én portefølje til en annen, med eget avkastningsmål. Forsikringen kan dermed også ha en finansiell oppside, men den har samtidig nedside og må forvaltes som risiko.</span><span data-en>Here the proposal differs in principle from agricultural subsidies. Agricultural support is an expense, and the money is gone once spent. An AI fund is an investment. The capital is swapped from one portfolio to another, with its own return target. The insurance can therefore also have a financial upside — but it also has a downside and must be managed as risk.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 28px"><span data-no>Hvor stor oppsiden historisk har vært i sektoren, ser vi hos de ledende aktørene. Tallene under viser status juni 2026 og gjelder unoterte selskaper. «Inntektsrate» («run-rate») er siste måned annualisert, ikke revidert årsregnskap. Historisk verdsettelsesvekst og kapitalinnhenting impliserer ikke fremtidig gevinst. Poenget er mer begrenset: en slik investering har potensial for betydelig oppside og betydelig nedside. Dette er risiko profesjonelle forvaltere er vant til å håndtere, og som kan forvaltes med sikte på god avkastning på norske sparepenger samtidig som Norge blir en kapitaltilbyder for europeiske KI-investeringer.</span><span data-en>How large the upside has historically been in the sector is visible among the leading players. The figures below show status as of June 2026 and concern unlisted companies. 'Revenue rate' ('run-rate') is the latest month annualised, not audited annual accounts. Historical valuation growth and capital raising do not imply future gains. The point is more limited: such an investment has potential for substantial upside and substantial downside. This is risk professional managers are used to handling, and which can be managed with a view to good returns on Norwegian savings while Norway becomes a capital provider for European AI investments.</span></p>
+
+    <!-- FIG 2 labs -->
+    <figure style="margin:0 0 14px;background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 30px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px">
+        <div>
+          <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#7c8c9c;text-transform:uppercase;margin-bottom:4px"><span data-no>Figur 2 · ledende KI-selskaper, juni 2026</span><span data-en>Figure 2 · leading AI companies, June 2026</span></figcaption>
+          <div style="font-family:'IBM Plex Serif',serif;font-size:21px;color:#f3efe6"><span data-no>Avstanden er ikke til å misforstå</span><span data-en>The distance is unmistakable</span></div>
+        </div>
+        <div style="display:flex;border:1px solid #294a66;border-radius:3px;overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:11px">
+          <button onClick="{{ setLabsVal }}" style="border:0;padding:8px 13px;cursor:pointer;font:inherit;background:{{ labsValBg }};color:{{ labsValFg }}"><span data-no>Verdsettelse</span><span data-en>Valuation</span></button>
+          <button onClick="{{ setLabsRev }}" style="border:0;border-left:1px solid #294a66;padding:8px 13px;cursor:pointer;font:inherit;background:{{ labsRevBg }};color:{{ labsRevFg }}"><span data-no>Inntektsrate</span><span data-en>Revenue rate</span></button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:46px;height:240px;border-bottom:1px solid #234058">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#f3efe6;margin-bottom:10px;font-weight:500">{{ labsO }}</div>
+          <div style="width:100%;max-width:120px;height:{{ labsOh }}px;background:linear-gradient(180deg,#7fb0d6,#356a9f);border-radius:2px 2px 0 0;transition:height .5s cubic-bezier(.2,.7,.2,1)"></div>
+          <div style="font-size:14px;color:#bccadb;margin-top:12px">OpenAI</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#f3efe6;margin-bottom:10px;font-weight:500">{{ labsA }}</div>
+          <div style="width:100%;max-width:120px;height:{{ labsAh }}px;background:linear-gradient(180deg,#7fb0d6,#356a9f);border-radius:2px 2px 0 0;transition:height .5s cubic-bezier(.2,.7,.2,1)"></div>
+          <div style="font-size:14px;color:#bccadb;margin-top:12px">Anthropic</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#c19a4b;margin-bottom:10px;font-weight:500">{{ labsM }}</div>
+          <div style="width:100%;max-width:120px;height:{{ labsMh }}px;min-height:3px;background:#c19a4b;border-radius:2px 2px 0 0;transition:height .5s cubic-bezier(.2,.7,.2,1)"></div>
+          <div style="font-size:14px;color:#c19a4b;margin-top:12px"><span data-no>Mistral · Europa</span><span data-en>Mistral · Europe</span></div>
+        </div>
+        <div style="flex:1.4;display:flex;align-items:center;height:100%">
+          <p style="font-size:15px;line-height:1.6;color:#8c9aa9;margin:0;border-left:2px solid #c19a4b;padding-left:18px">{{ labsNote }}</p>
+        </div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:16px"><span data-no>Beløp i mrd. USD. Kilder: Bloomberg, CNBC, TechCrunch; Mistral: Mistral/CNBC.</span><span data-en>Amounts in USD bn. Sources: Bloomberg, CNBC, TechCrunch; Mistral: Mistral/CNBC.</span></div>
+    </figure>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>Regnestykket er tydelig. Anthropic er verdsatt til rundt 965 mrd. USD og OpenAI til rundt 852 mrd. USD, mens Europas frontløper Mistral er verdsatt til rundt 14 mrd. USD (€11,7 mrd.). Anthropic alene er altså verdt om lag 69 ganger så mye. På inntektsrate er forskjellen om lag 118 ganger, med Anthropic på rundt 47 mrd. USD mot Mistrals rundt 0,4 mrd. USD. Avstanden mellom investering og inntekt er like påfallende: OpenAI har inngått innkjøpsforpliktelser på regnekraft i størrelsesorden 1 400 mrd. USD over åtte år, mot en inntektsrate på rundt 25 mrd. USD, og Anthropic har forpliktet over 100 mrd. USD til skykapasitet hos AWS. Aktørene bygger kapasitet for et marked de tror kommer, langt utover dagens inntekter. Samlet hentet de amerikanske frontlaboratoriene OpenAI, Anthropic og xAI inn anslagsvis 78 til 98 mrd. USD i 2025 alene, mot Mistrals rundt 1,9 mrd. USD, en faktor på 40 til 50 [Crunchbase; Dealroom; selskapenes kunngjøringer].</span><span data-en>The arithmetic is clear. Anthropic is valued at around USD 965 billion and OpenAI at around USD 852 billion, while Europe's frontrunner Mistral is valued at around USD 14 billion (€11.7 billion). Anthropic alone is thus worth about 69 times as much. On revenue rate the difference is about 118 times, with Anthropic at around USD 47 billion against Mistral's around USD 0.4 billion. The gap between investment and revenue is just as striking: OpenAI has entered compute purchase commitments on the order of USD 1,400 billion over eight years, against a revenue rate of around USD 25 billion, and Anthropic has committed over USD 100 billion to cloud capacity at AWS. The players are building capacity for a market they believe is coming, far beyond today's revenues. Together the American frontier labs OpenAI, Anthropic and xAI raised an estimated USD 78 to 98 billion in 2025 alone, against Mistral's around USD 1.9 billion — a factor of 40 to 50 [Crunchbase; Dealroom; companies' announcements].</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Et norsk fond på 500 mrd. NOK tilsvarer om lag <strong style="color:#f3efe6;font-weight:600">48 mrd. USD</strong> (≈ €43 mrd.). Beløpet er beskjedent mot amerikansk skala. Det er likevel i samme størrelsesorden som hele Europas årlige KI-investering, og kan derfor være utslagsgivende i Europa (se Del 2).</span><span data-en>A Norwegian fund of NOK 500 billion corresponds to about <strong style="color:#f3efe6;font-weight:600">USD 48 billion</strong> (≈ €43 billion). The amount is modest against American scale. It is nonetheless of the same order as all of Europe's annual AI investment, and can therefore be decisive in Europe (see Part 2).</span></p>
+
+    <!-- 1.5 compute explorer -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">1.5</span><span data-no>Infrastrukturen: hvor regnekraften faktisk står</span><span data-en>The infrastructure: where the compute actually sits</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 28px"><span data-no>Kapital følger infrastruktur, og infrastrukturen er ekstremt konsentrert. En vanlig påstand er at USA har «to tredjedeler av alle datasentre». Det er upresist. Målt i kapasitet har USA om lag halvparten, men målt i KI-regnekraft har USA om lag tre fjerdedeler.</span><span data-en>Capital follows infrastructure, and the infrastructure is extremely concentrated. A common claim is that the US has 'two thirds of all data centres'. That is imprecise. Measured in capacity the US has about half, but measured in AI compute the US has about three quarters.</span></p>
+
+    <!-- FIG 3 compute -->
+    <figure style="margin:0 0 14px;background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 30px">
+      <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#7c8c9c;text-transform:uppercase;margin-bottom:4px"><span data-no>Figur 3 · andel av global KI-regnekraft (%)</span><span data-en>Figure 3 · share of global AI compute (%)</span></figcaption>
+      <div style="font-family:'IBM Plex Serif',serif;font-size:21px;color:#f3efe6;margin-bottom:28px"><span data-no>USA har ~3/4 av verdens KI-regnekraft, Europa ~5 %</span><span data-en>The US has ~3/4 of world AI compute, Europe ~5%</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:18px"><span style="width:76px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb">USA</span><div style="flex:1;height:28px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:93.1%;height:100%;background:linear-gradient(90deg,#7fb0d6,#5d95c0);transform-origin:left;animation:kfGrowX .9s cubic-bezier(.2,.7,.2,1) .05s forwards"></div></div><span style="width:60px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#f3efe6;font-weight:500">74,5 %</span></div>
+        <div style="display:flex;align-items:center;gap:18px"><span style="width:76px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb"><span data-no>Kina</span><span data-en>China</span></span><div style="flex:1;height:28px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:17.6%;height:100%;background:#a8553f;transform-origin:left;animation:kfGrowX .9s cubic-bezier(.2,.7,.2,1) .12s forwards"></div></div><span style="width:60px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#f3efe6;font-weight:500">14,1 %</span></div>
+        <div style="display:flex;align-items:center;gap:18px"><span style="width:76px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb">EU</span><div style="flex:1;height:28px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:6%;height:100%;background:#2f8f8f;transform-origin:left;animation:kfGrowX .9s cubic-bezier(.2,.7,.2,1) .19s forwards"></div></div><span style="width:60px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#7fb0d6;font-weight:500">4,8 %</span></div>
+        <div style="display:flex;align-items:center;gap:18px"><span style="width:76px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb"><span data-no>Norge</span><span data-en>Norway</span></span><div style="flex:1;height:28px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:2.25%;height:100%;background:#c19a4b;transform-origin:left;animation:kfGrowX .9s cubic-bezier(.2,.7,.2,1) .26s forwards"></div></div><span style="width:60px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#c19a4b;font-weight:500">1,8 %</span></div>
+        <div style="display:flex;align-items:center;gap:18px"><span style="width:76px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb">Japan</span><div style="flex:1;height:28px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:1.75%;height:100%;background:#5d6b7a;transform-origin:left;animation:kfGrowX .9s cubic-bezier(.2,.7,.2,1) .33s forwards"></div></div><span style="width:60px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#9fb4c6;font-weight:500">1,4 %</span></div>
+        <div style="display:flex;align-items:center;gap:18px"><span style="width:76px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb"><span data-no>Øvrige</span><span data-en>Other</span></span><div style="flex:1;height:28px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:4.4%;height:100%;background:#44566a;transform-origin:left;animation:kfGrowX .9s cubic-bezier(.2,.7,.2,1) .40s forwards"></div></div><span style="width:60px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#9fb4c6;font-weight:500">3,5 %</span></div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:20px;line-height:1.5"><span data-no>Kilde: Epoch AI, mai 2025. Norge 1,8 % — større enn Japan. Datasettet dekker ~10–20 % av all KI-compute; landandeler kan avvike med flere prosentpoeng.</span><span data-en>Source: Epoch AI, May 2025. Norway 1.8% — larger than Japan. The dataset covers ~10–20% of all AI compute; country shares may differ by several points.</span></div>
+    </figure>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>Bildet er klart. USA dominerer, Kina er nummer to, og hele EU samlet ligger på rundt 5 % av verdens KI-regnekraft [Epoch AI, mai 2025]. På strømforbruk i datasentre fordeler verden seg grovt på USA 45 %, Kina 25 % og Europa 15 % (2024) [IEA, <em>Energy and AI</em>, 2025].</span><span data-en>The picture is clear. The US dominates, China is number two, and the entire EU combined sits at around 5% of the world's AI compute [Epoch AI, May 2025]. On data-centre power consumption the world breaks down roughly into US 45%, China 25% and Europe 15% (2024) [IEA, <em>Energy and AI</em>, 2025].</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Norge er lite i absolutt forstand, under 1 % av verdens samlede datasenterkapasitet. På KI slår vi likevel over evne, med 1,8 % av verdens KI-regnekraft, mer enn Japan. Vi har rundt 99 % fornybar kraft, naturlig kjøling, og et reservert nett-tilfang på over 2 600 MW [regjeringens datasenterstrategi, 2025]. Råvarene til å bygge KI-kapasitet finnes med andre ord allerede hos oss. Det er dette fortrinnet vi bør bruke.</span><span data-en>Norway is small in absolute terms — under 1% of the world's total data-centre capacity. On AI we nonetheless punch above our weight, with 1.8% of the world's AI compute, more than Japan. We have around 99% renewable power, natural cooling, and reserved grid access of over 2,600 MW [the government's data-centre strategy, 2025]. The raw materials to build AI capacity already exist with us, in other words. It is this advantage we should use.</span></p>
+  </section>
+
+  <!-- datacenter photo band -->
+  <div style="position:relative;height:300px;overflow:hidden;border-top:1px solid #1d3550;border-bottom:1px solid #1d3550;margin-top:64px">
+    <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1900&q=72&auto=format&fit=crop') center/cover"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,29,46,.42),rgba(14,29,46,.8)),linear-gradient(90deg,rgba(20,42,64,.6),rgba(14,29,46,.15))"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 36px 36px">
+      <div style="font-family:'IBM Plex Serif',serif;font-size:26px;color:#f3efe6;max-width:560px;line-height:1.3"><span data-no>Råvarene finnes allerede hos oss: fornybar kraft, naturlig kjøling, 2 600 MW reservert nett.</span><span data-en>The raw materials are already here: renewable power, natural cooling, 2,600 MW of reserved grid.</span></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#9fb4c6;margin-top:14px">Foto: Taylor Vick / Unsplash — <span data-no>datasenter</span><span data-en>datacenter</span></div>
+    </div>
+  </div>
+
+  <!-- ============================= DEL 2 ============================= -->
+  <section id="del2" style="max-width:920px;margin:0 auto;padding:70px 36px 0">
+    <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:14px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#c19a4b">Del 2</span>
+      <div style="flex:1;height:1px;background:#1d3550"></div>
+    </div>
+    <h2 style="font-family:'IBM Plex Serif',serif;font-size:46px;font-weight:600;color:#f3efe6;margin:0 0 26px;letter-spacing:-.02em;line-height:1.06"><span data-no>Er ikke dette industripolitikk, der vi håper å slå markedet?</span><span data-en>Isn't this industrial policy, where we hope to beat the market?</span></h2>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Den tyngste innvendingen er prinsipiell. Hvis et prosjekt er lønnsomt, finansierer markedet det allerede. Hvis det ikke er lønnsomt, bør det ikke finansieres. Statlig kapital ender da med å betale for noe som ville skjedd uansett, eller som ikke burde skje. Innvendingen er god, og den fortjener et ærlig svar. Svaret begynner med en ubehagelig kjensgjerning.</span><span data-en>The weightiest objection is one of principle. If a project is profitable, the market already finances it. If it is not profitable, it should not be financed. Public capital then ends up paying for something that would have happened anyway, or that should not happen. The objection is good, and it deserves an honest answer. The answer begins with an uncomfortable fact.</span></p>
+
+    <!-- 2.1 Draghi -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">2.1</span><span data-no>Draghi-rapporten: gapet er allerede synlig</span><span data-en>The Draghi report: the gap is already visible</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Mario Draghis rapport om europeisk konkurranseevne (september 2024) dokumenterer et allerede synlig konkurransegap. EUs arbeidsproduktivitet steg fra 22 % av USAs nivå i 1945 til 95 % i 1995, men har siden falt tilbake til under 80 %. Gapet i BNP per innbygger målt i kjøpekraft økte fra 31 % i 2002 til 34 % i dag, og rundt 70 % av forskjellen forklares av lavere europeisk produktivitet. For å snu utviklingen anslår Draghi at Europa trenger 750 til 800 mrd. euro i ekstra investeringer hvert år, en innsats han selv beskriver som mer enn det dobbelte av Marshallplanen [Draghi, 2024].</span><span data-en>Mario Draghi's report on European competitiveness (September 2024) documents an already visible competitiveness gap. EU labour productivity rose from 22% of the US level in 1945 to 95% in 1995, but has since fallen back to under 80%. The gap in GDP per capita measured in purchasing power rose from 31% in 2002 to 34% today, and around 70% of the difference is explained by lower European productivity. To turn the trend, Draghi estimates that Europe needs 750 to 800 billion euros in extra investment every year — an effort he himself describes as more than double the Marshall Plan [Draghi, 2024].</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 28px"><span data-no>På KI er gapet enda skarpere:</span><span data-en>On AI the gap is even sharper:</span></p>
+
+    <!-- FIG 4 investering -->
+    <figure style="margin:0 0 14px;background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 30px">
+      <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#7c8c9c;text-transform:uppercase;margin-bottom:4px"><span data-no>Figur 4 · privat KI-investering 2024 (mrd. USD)</span><span data-en>Figure 4 · private AI investment 2024 (USD bn)</span></figcaption>
+      <div style="font-family:'IBM Plex Serif',serif;font-size:21px;color:#f3efe6;margin-bottom:30px"><span data-no>USA investerte ~12× Kina og ~24× Storbritannia i 2024</span><span data-en>The US invested ~12× China and ~24× the UK in 2024</span></div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb">USA</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#f3efe6;font-weight:500">109,1</span></div>
+          <div style="height:32px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:90.9%;height:100%;background:linear-gradient(90deg,#2f8f8f,#256d6d);transform-origin:left;animation:kfGrowX 1s cubic-bezier(.2,.7,.2,1) forwards"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb"><span data-no>Kina</span><span data-en>China</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#f3efe6;font-weight:500">9,3</span></div>
+          <div style="height:32px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:7.75%;height:100%;background:#a8553f;transform-origin:left;animation:kfGrowX 1s cubic-bezier(.2,.7,.2,1) .12s forwards"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#bccadb"><span data-no>Storbritannia</span><span data-en>United Kingdom</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#7fb0d6;font-weight:500">4,5</span></div>
+          <div style="height:32px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:3.75%;height:100%;background:#356a9f;transform-origin:left;animation:kfGrowX 1s cubic-bezier(.2,.7,.2,1) .24s forwards"></div></div>
+        </div>
+      </div>
+      <div style="margin-top:22px;padding-top:18px;border-top:1px solid #234058;display:flex;gap:14px;align-items:baseline">
+        <span style="font-family:'IBM Plex Serif',serif;font-size:24px;color:#c19a4b;font-weight:600"><span data-no>&gt;470 mot ~50</span><span data-en>&gt;470 vs ~50</span></span>
+        <span style="font-size:14px;color:#8c9aa9;max-width:580px"><span data-no>mrd. USD: kumulativt 2013–2024, USA mot EU — en faktor på omtrent ti (Stanford HAI, AI Index 2025).</span><span data-en>USD bn: cumulative 2013–2024, US vs EU — a factor of about ten (Stanford HAI, AI Index 2025).</span></span>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:18px"><span data-no>Kilde: Stanford HAI, AI Index 2025. Kumulativt 2013 til 2024.</span><span data-en>Source: Stanford HAI, AI Index 2025. Cumulative 2013 to 2024.</span></div>
+    </figure>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>Kumulativt 2013 til 2024 har USA tatt imot over 470 mrd. USD i privat KI-investering, mot EU-landenes rundt 50 mrd. USD, en faktor på omtrent ti [Stanford HAI, AI Index 2025]. Selv én enkelt amerikansk hyperskalerers årlige KI-investeringer (~90 til 125 mrd. USD) overgår hele Europas årlige KI-risikokapital.</span><span data-en>Cumulatively from 2013 to 2024, the US has received over USD 470 billion in private AI investment, against the EU countries' around USD 50 billion — a factor of about ten [Stanford HAI, AI Index 2025]. Even a single American hyperscaler's annual AI investments (~USD 90 to 125 billion) exceed all of Europe's annual AI venture capital.</span></p>
+    <p style="font-size:19px;line-height:1.7;color:#f3efe6;font-family:'IBM Plex Serif',serif;font-style:italic;margin:0 0 22px"><span data-no>Dette er et marked Europa taper ved å vente.</span><span data-en>This is a market Europe loses by waiting.</span></p>
+
+    <!-- 2.2 big push -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">2.2</span><span data-no>Hvorfor markedet kan låse seg fast: koordineringssvikt</span><span data-en>Why the market can lock up: coordination failure</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Innvendingen «markedet ordner det selv» hviler på en antakelse om at det finnes én likevekt. Moderne vekst- og utviklingsøkonomi sier noe annet. I næringer med sterke skala- og nettverkseffekter finnes det flere likevekter, og markedet kan sette seg fast i den dårlige.</span><span data-en>The objection 'the market sorts it out itself' rests on an assumption that there is one equilibrium. Modern growth and development economics says otherwise. In industries with strong scale and network effects there are several equilibria, and the market can get stuck in the bad one.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 28px"><span data-no>Tenk på det slik, uten matematikk. Avkastningen på å bygge en europeisk modell, et datasenter eller en oppstart avhenger av at resten av økosystemet finnes, altså kraft, brikker, talent, kunder og medinvestorer. Investerer du alene, før de andre, bærer du risikoen for at brikkene aldri faller på plass. Altså venter alle på de andre. Pengene finnes. Det som mangler, er en troverdig grunn til å flytte først. Kapitalen venter på et signal.</span><span data-en>Think of it like this, without mathematics. The return on building a European model, a data centre or a start-up depends on the rest of the ecosystem existing — power, chips, talent, customers and co-investors. If you invest alone, before the others, you bear the risk that the pieces never fall into place. So everyone waits for everyone else. The money exists. What is missing is a credible reason to move first. Capital is waiting for a signal.</span></p>
+
+    <!-- BIG PUSH SIMULATOR -->
+    <div style="background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 30px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#c19a4b;text-transform:uppercase"><span data-no>Interaktiv · de to likevektene</span><span data-en>Interactive · the two equilibria</span></div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:{{ pushBallColor }}">{{ pushState }}</div>
+      </div>
+      <div style="font-family:'IBM Plex Serif',serif;font-size:21px;color:#f3efe6;margin-bottom:24px"><span data-no>Dra i den koordinerte satsingen. Se økonomien tippe.</span><span data-en>Drag the coordinated effort. Watch the economy tip.</span></div>
+      <div style="position:relative;height:200px;width:100%">
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="width:100%;height:200px;display:block">
+          <line x1="300" y1="0" x2="300" y2="200" stroke="#c19a4b" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" opacity=".5"/>
+          <polyline points="{{ pushCurve }}" fill="none" stroke="#356a9f" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div style="position:absolute;left:{{ ballLeftPct }}%;top:{{ ballTopPx }}px;width:18px;height:18px;border-radius:50%;background:{{ pushBallColor }};box-shadow:0 0 16px rgba(193,154,75,.5);transform:translate(-50%,0);transition:left .7s cubic-bezier(.5,.05,.3,1.1),top .7s cubic-bezier(.5,.05,.3,1.1)"></div>
+        <div style="position:absolute;left:18%;bottom:-2px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7c8c9c;text-align:center;width:120px"><span data-no>Lav likevekt</span><span data-en>Low equilibrium</span></div>
+        <div style="position:absolute;left:82%;bottom:-2px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7c8c9c;text-align:center;width:120px"><span data-no>Høy likevekt</span><span data-en>High equilibrium</span></div>
+      </div>
+      <div style="margin-top:30px">
+        <div style="display:flex;justify-content:space-between;font-size:14px;color:#9fb4c6;margin-bottom:10px"><span><span data-no>Størrelse på den koordinerte satsingen</span><span data-en>Size of the coordinated effort</span></span><span style="font-family:'IBM Plex Mono',monospace;color:{{ pushBallColor }}">{{ pushStrength }} / 100</span></div>
+        <input type="range" min="0" max="100" step="1" value="{{ pushStrength }}" onInput="{{ setPush }}" style="width:100%">
+        <div style="font-size:13.5px;color:#8c9aa9;margin-top:14px;line-height:1.6"><span data-no>En liten satsing dør ut — ballen ruller tilbake. Først når dyttet er stort og troverdig nok, tipper økonomien over kammen til den høye likevekten der alle investerer.</span><span data-en>A small effort dies out — the ball rolls back. Only when the push is large and credible enough does the economy tip over the ridge into the high equilibrium where everyone invests.</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>Dette er en koordineringssvikt, og den har et navn i faget. Paul Rosenstein-Rodan kalte løsningen et «Big Push» (1943). Når lønnsomheten av hver enkelt investering avhenger av at mange andre investerer samtidig, kan en stor, samtidig satsing løfte økonomien fra en fattig til en rik likevekt, der ingen enkelt aktør ville turt å gå først. Murphy, Shleifer og Vishny formaliserte dette i sin innflytelsesrike artikkel «Industrialization and the Big Push» (Journal of Political Economy, 1989). Når investeringer skaper etterspørsel etter hverandre (<em>strategiske komplementariteter</em> og <em>pekuniære eksternaliteter</em>), kan markedet ha to likevekter. I den lave investerer ingen fordi ingen tror de andre vil. I den høye investerer alle, og alle tjener på det.</span><span data-en>This is a coordination failure, and it has a name in the field. Paul Rosenstein-Rodan called the solution a 'Big Push' (1943). When the profitability of each individual investment depends on many others investing at the same time, a large, simultaneous effort can lift the economy from a poor to a rich equilibrium, where no single actor would have dared to go first. Murphy, Shleifer and Vishny formalised this in their influential article 'Industrialization and the Big Push' (Journal of Political Economy, 1989). When investments create demand for one another (<em>strategic complementarities</em> and <em>pecuniary externalities</em>), the market can have two equilibria. In the low one, no one invests because no one believes the others will. In the high one, everyone invests, and everyone benefits.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Mye tyder på at Europa er fanget i den lave likevekten. Prosjektene er lønnsomme nok; problemet er at pessimismen er selvoppfyllende. Markedet regner riktig og havner likevel i feil likevekt. En koordineringssvikt løser seg heller ikke selv. Den er stabil helt til noen er stor nok til å bryte den.</span><span data-en>Much suggests that Europe is trapped in the low equilibrium. The projects are profitable enough; the problem is that the pessimism is self-fulfilling. The market calculates correctly and still ends up in the wrong equilibrium. A coordination failure does not solve itself either. It is stable until someone is big enough to break it.</span></p>
+  </section>
+
+  <section style="max-width:920px;margin:0 auto;padding:0 36px">
+    <!-- 2.3 TVA -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">2.3</span><span data-no>Virker et Big Push i praksis? Bevisene fra Tennessee-dalen</span><span data-en>Does a Big Push work in practice? The evidence from the Tennessee Valley</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Teorien er elegant. Det sterkeste empiriske beviset kommer fra en av historiens største stedbundne investeringssatsinger: Tennessee Valley Authority (TVA), det føderale programmet som fra 1933 bygde ut demninger, billig kraft og infrastruktur i en av USAs fattigste regioner. Patrick Kline og Enrico Moretti utnyttet dette som et naturlig eksperiment [Kline &amp; Moretti, <em>Quarterly Journal of Economics</em>, 2014].</span><span data-en>The theory is elegant. The strongest empirical evidence comes from one of history's largest place-based investment efforts: the Tennessee Valley Authority (TVA), the federal programme that from 1933 built out dams, cheap power and infrastructure in one of the poorest regions of the US. Patrick Kline and Enrico Moretti exploited this as a natural experiment [Kline &amp; Moretti, <em>Quarterly Journal of Economics</em>, 2014].</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Den metodiske utfordringen er åpenbar. Regioner som får støtte, er sjelden tilfeldig valgt, så en enkel før-og-etter-sammenligning blander effekten av programmet med årsakene til at området ble valgt. Kline og Moretti løste det ved å konstruere en troverdig kontrollgruppe av sammenlignbare fylker, blant annet områder som var foreslått for liknende regionale utviklingsmyndigheter som aldri ble vedtatt, matchet på kjennetegn ved utgangspunktet. Deretter fulgte de behandlede og ubehandlede fylker i et forløp på nær hundre år (1930 til 2000) med en differanse-i-differanser-tilnærming, slik at den vedvarende forskjellen mellom gruppene kan tilskrives satsingen.</span><span data-en>The methodological challenge is obvious. Regions that receive support are rarely randomly chosen, so a simple before-and-after comparison conflates the effect of the programme with the reasons the area was chosen. Kline and Moretti solved it by constructing a credible control group of comparable counties — including areas proposed for similar regional development authorities that were never enacted, matched on baseline characteristics. They then followed treated and untreated counties over nearly a hundred years (1930 to 2000) with a difference-in-differences approach, so that the persistent difference between the groups can be attributed to the effort.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Resultatene taler direkte til koordineringsargumentet. Da de føderale overføringene tok slutt, forsvant gevinstene i jordbruket, fordi den sektoren ikke har stordriftsfordeler som holder dem oppe. Men gevinstene i industrien vedvarte, og vokste til og med etter at pengene sluttet å strømme. Forklaringen er agglomerasjonsøkonomi: når nok industri samler seg ett sted, oppstår selvforsterkende fordeler i form av felles arbeidsmarked, leverandører og kunnskapsoverføring, som gjør satsingen varig av seg selv. Det er big-push-mekanikken observert i felten, en engangsdytt som flytter økonomien permanent til en høyere likevekt med varig høyere industriproduktivitet. Kline og Moretti finner at den nasjonale gevinsten i industriproduktivitet om lag oversteg kostnaden ved programmet. Men de legger til en edruelig advarsel: mye av den lokale gevinsten ble motsvart av tap andre steder i landet. Et big push flytter altså aktivitet like mye som det skaper den. Lærdommen for Europa er at en satsing må skape <em>ny</em> kapasitet. Flytter den bare eksisterende aktivitet fra ett sted til et annet, gir den ingen netto gevinst.</span><span data-en>The results speak directly to the coordination argument. When the federal transfers ended, the gains in agriculture disappeared, because that sector has no economies of scale to sustain them. But the gains in manufacturing persisted, and even grew after the money stopped flowing. The explanation is agglomeration economies: when enough industry gathers in one place, self-reinforcing advantages arise in the form of a shared labour market, suppliers and knowledge spillovers, which make the effort durable on its own. This is the big-push mechanism observed in the field — a one-off push that moves the economy permanently to a higher equilibrium with lasting higher manufacturing productivity. Kline and Moretti find that the national gain in manufacturing productivity roughly exceeded the cost of the programme. But they add a sober warning: much of the local gain was offset by losses elsewhere in the country. A big push thus relocates activity as much as it creates it. The lesson for Europe is that an effort must create <em>new</em> capacity. If it merely moves existing activity from one place to another, it yields no net gain.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Den moderne forskningen trekker den samme nyanserte lærdommen. I sin oversiktsartikkel konkluderer Réka Juhász, Nathan Lane og Dani Rodrik med at en ny generasjon troverdige årsaksstudier har snudd den gamle skepsisen til industripolitikk mot en mer positiv, men betinget, dom [Juhász, Lane &amp; Rodrik, <em>Annual Review of Economics</em>, 2024]. Spørsmålet har flyttet seg fra <em>om</em> slik politikk kan virke, til <em>hvordan</em>. Den virker når den retter seg mot en reell markeds- eller koordineringssvikt, er målrettet mot sektorer som henger sammen, verner konkurransen og avstår fra å skjerme utvalgte nasjonale mestere, og er kompetent forvaltet med innebygde tilbakemeldinger og en troverdig sluttdato. Gevinsten avhenger med andre ord like mye av utformingen som av beslutningen om å satse. Det er disse betingelsene utformingen i Del 3 er bygd for å oppfylle.</span><span data-en>The modern research draws the same nuanced lesson. In their review article, Réka Juhász, Nathan Lane and Dani Rodrik conclude that a new generation of credible causal studies has turned the old scepticism towards industrial policy into a more positive, but conditional, verdict [Juhász, Lane &amp; Rodrik, <em>Annual Review of Economics</em>, 2024]. The question has shifted from <em>whether</em> such policy can work, to <em>how</em>. It works when it targets a real market or coordination failure, is aimed at sectors that hang together, protects competition and refrains from shielding selected national champions, and is competently managed with built-in feedback and a credible end date. The gain, in other words, depends as much on the design as on the decision to act. It is these conditions the design in Part 3 is built to meet.</span></p>
+
+    <!-- 2.4 verdikjede + marketcap -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">2.4</span><span data-no>Hvilke sektorer mangler koordinering, og hvor stort er gapet?</span><span data-en>Which sectors lack coordination, and how large is the gap?</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Komplementaritetene er sterkest der verdien av én brikke avhenger av alle de andre: halvledere, så datasentre og kraft, så grunnmodeller, så anvendelser. Det er nøyaktig den kjeden Europa underinvesterer i.</span><span data-en>The complementarities are strongest where the value of one piece depends on all the others: semiconductors, then data centres and power, then foundation models, then applications. That is exactly the chain Europe under-invests in.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 28px"><span data-no>Dette er store deler av økonomien. Til sammen utgjør den digitale økonomien anslagsvis <strong style="color:#f3efe6;font-weight:600">10 % av BNP</strong> i USA (BEA, 2022), mens IKT-sektoren i EU ligger på om lag <strong style="color:#f3efe6;font-weight:600">5 % av brutto verdiskaping</strong> (Eurostat, 2023). Tallene måler litt ulike ting og er ikke direkte sammenliknbare. Retningen er likevel klar: den sektoren KI vokser ut av, er allerede dobbelt så tung i amerikansk som i europeisk økonomi. Det avgjørende er at leddene henger sammen. En grunnmodell er verdiløs uten brikker å trene den på, brikkene uten datasentre å stå i, datasentrene uten kraft, og det hele uten anvendelser som etterspør det. Ingen enkelt investor kontrollerer hele kjeden, og derfor venter alle på alle. Måler vi hvert ledd som andel av verden, er konsentrasjonen den samme hele veien: USA dominerer, Europa er marginal.</span><span data-en>This is a large part of the economy. Together, the digital economy makes up an estimated <strong style="color:#f3efe6;font-weight:600">10% of GDP</strong> in the US (BEA, 2022), while the ICT sector in the EU sits at about <strong style="color:#f3efe6;font-weight:600">5% of gross value added</strong> (Eurostat, 2023). The figures measure slightly different things and are not directly comparable. The direction is nonetheless clear: the sector AI grows out of is already twice as heavy in the American as in the European economy. What is decisive is that the links hang together. A foundation model is worthless without chips to train it on, the chips without data centres to sit in, the data centres without power, and the whole without applications that demand it. No single investor controls the entire chain, and so everyone waits for everyone. Measuring each link as a share of the world, the concentration is the same throughout: the US dominates, Europe is marginal.</span></p>
+
+    <!-- FIG 5 verdikjede -->
+    <figure style="margin:0 0 14px;background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 30px">
+      <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#7c8c9c;text-transform:uppercase;margin-bottom:4px"><span data-no>Figur 5 · USA mot Europa, andel av verden per ledd</span><span data-en>Figure 5 · US vs Europe, share of world per link</span></figcaption>
+      <div style="font-family:'IBM Plex Serif',serif;font-size:21px;color:#f3efe6;margin-bottom:14px"><span data-no>Samme bilde i hele KI-verdikjeden</span><span data-en>The same picture across the whole AI value chain</span></div>
+      <div style="display:flex;gap:20px;margin-bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9fb4c6"><span style="display:flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:2px;background:#7fb0d6"></span>USA</span><span style="display:flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:2px;background:#356a9f"></span><span data-no>Europa</span><span data-en>Europe</span></span></div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div>
+          <div style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#bccadb;margin-bottom:9px"><span data-no>Halvledere (omsetning)</span><span data-en>Semiconductors (revenue)</span></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:7px"><div style="flex:1;height:22px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:50%;height:100%;background:#7fb0d6;transform-origin:left;animation:kfGrowX .9s ease forwards"></div></div><span style="width:46px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f3efe6">50 %</span></div>
+          <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:22px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:10%;height:100%;background:#356a9f;transform-origin:left;animation:kfGrowX .9s ease .1s forwards"></div></div><span style="width:46px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7fb0d6">~10 %</span></div>
+        </div>
+        <div>
+          <div style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#bccadb;margin-bottom:9px"><span data-no>Datasenter-kapasitet</span><span data-en>Datacenter capacity</span></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:7px"><div style="flex:1;height:22px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:54%;height:100%;background:#7fb0d6;transform-origin:left;animation:kfGrowX .9s ease .12s forwards"></div></div><span style="width:46px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f3efe6">54 %</span></div>
+          <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:22px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:15%;height:100%;background:#356a9f;transform-origin:left;animation:kfGrowX .9s ease .22s forwards"></div></div><span style="width:46px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7fb0d6">15 %</span></div>
+        </div>
+        <div>
+          <div style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#bccadb;margin-bottom:9px"><span data-no>Datasenter-strøm</span><span data-en>Datacenter power</span></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:7px"><div style="flex:1;height:22px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:45%;height:100%;background:#7fb0d6;transform-origin:left;animation:kfGrowX .9s ease .15s forwards"></div></div><span style="width:46px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f3efe6">45 %</span></div>
+          <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:22px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:15%;height:100%;background:#356a9f;transform-origin:left;animation:kfGrowX .9s ease .25s forwards"></div></div><span style="width:46px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7fb0d6">15 %</span></div>
+        </div>
+        <div>
+          <div style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#bccadb;margin-bottom:9px"><span data-no>KI-regnekraft</span><span data-en>AI compute</span></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:7px"><div style="flex:1;height:22px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:74%;height:100%;background:#7fb0d6;transform-origin:left;animation:kfGrowX .9s ease .3s forwards"></div></div><span style="width:46px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f3efe6">74 %</span></div>
+          <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:22px;background:#0e1d2e;border-radius:2px;overflow:hidden"><div style="width:5%;height:100%;background:#356a9f;transform-origin:left;animation:kfGrowX .9s ease .4s forwards"></div></div><span style="width:46px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7fb0d6">~5 %</span></div>
+        </div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:20px;line-height:1.5"><span data-no>Kilder: SIA 2025 Factbook &amp; EU Chips Act (halvledere); Synergy Research Group 2024 (datasenter-kapasitet); IEA Energy and AI 2025 (strøm); Epoch AI 2025 (regnekraft). NB: målt etter fabrikkapasitet ligger både USA og Europa på om lag 10 % av halvledere.</span><span data-en>Sources: SIA 2025 Factbook &amp; EU Chips Act (semiconductors); IEA Energy and AI 2025 (power); Epoch AI 2025 (compute). NB: measured by fab capacity, both the US and Europe sit at about 10% of semiconductors.</span></div>
+    </figure>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>Innsatsen står i forhold til gevinsten. PwC anslo at KI kan tilføre verdensøkonomien om lag 15,7 billioner USD innen 2030, hvorav Nord-Amerika alene rundt 3,7 billioner (+14,5 % BNP) mot Nord-Europa rundt 1,8 billioner (+9,9 %) [PwC, <em>Sizing the Prize</em>, 2017-anslag framskrevet til 2030]. Det er denne potten Europa risikerer å se mest på utenfra. Størrelsen på etterslepet ser man i dag tydeligst i børsverdiene.</span><span data-en>The effort is proportionate to the prize. PwC estimated that AI could add about USD 15.7 trillion to the world economy by 2030, of which North America alone around 3.7 trillion (+14.5% GDP) against Northern Europe around 1.8 trillion (+9.9%) [PwC, <em>Sizing the Prize</em>, 2017 estimate projected to 2030]. It is this pot Europe risks watching mostly from the outside. The size of the lag is seen most clearly today in stock-market values.</span></p>
+
+    <!-- FIG 6 marketcap -->
+    <figure style="margin:0 0 14px;background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 30px">
+      <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#7c8c9c;text-transform:uppercase;margin-bottom:4px"><span data-no>Figur 6 · markedsverdi (bill. USD)</span><span data-en>Figure 6 · market value (USD trn)</span></figcaption>
+      <div style="font-family:'IBM Plex Serif',serif;font-size:21px;color:#f3efe6;margin-bottom:28px"><span data-no>«Magnificent 7» mot Europas sju største</span><span data-en>The 'Magnificent 7' vs Europe's seven largest</span></div>
+      <div style="display:flex;align-items:flex-end;gap:40px;height:230px;border-bottom:1px solid #234058">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#f3efe6;margin-bottom:10px;font-weight:500">~19</div>
+          <div style="width:100%;max-width:110px;height:200px;background:linear-gradient(180deg,#7fb0d6,#356a9f);border-radius:2px 2px 0 0;transform-origin:bottom;animation:kfGrowY 1s cubic-bezier(.2,.7,.2,1) .1s forwards"></div>
+          <div style="font-size:13px;color:#bccadb;margin-top:12px;text-align:center">Magnificent 7</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#c19a4b;margin-bottom:10px;font-weight:500">~2,2</div>
+          <div style="width:100%;max-width:110px;height:23px;background:#c19a4b;border-radius:2px 2px 0 0;transform-origin:bottom;animation:kfGrowY 1s cubic-bezier(.2,.7,.2,1) .25s forwards"></div>
+          <div style="font-size:13px;color:#c19a4b;margin-top:12px;text-align:center"><span data-no>Europas 7 største</span><span data-en>Europe's top 7</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#f3efe6;margin-bottom:10px;font-weight:500">~62</div>
+          <div style="width:100%;max-width:110px;height:200px;background:linear-gradient(180deg,#9fc4e0,#4a7ba8);border-radius:2px 2px 0 0;transform-origin:bottom;animation:kfGrowY 1s cubic-bezier(.2,.7,.2,1) .35s both;opacity:.7"></div>
+          <div style="font-size:13px;color:#bccadb;margin-top:12px;text-align:center"><span data-no>USA (marked)</span><span data-en>US (market)</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#c19a4b;margin-bottom:10px;font-weight:500">~8</div>
+          <div style="width:100%;max-width:110px;height:26px;background:#c19a4b;border-radius:2px 2px 0 0;transform-origin:bottom;animation:kfGrowY 1s cubic-bezier(.2,.7,.2,1) .45s forwards"></div>
+          <div style="font-size:13px;color:#c19a4b;margin-top:12px;text-align:center"><span data-no>Europa (marked)</span><span data-en>Europe (market)</span></div>
+        </div>
+        <div style="flex:1.5;display:flex;align-items:center;height:100%">
+          <p style="font-size:14.5px;line-height:1.6;color:#8c9aa9;margin:0;border-left:2px solid #c19a4b;padding-left:18px"><span data-no>Mag 7 ≈ 9× Europas sju største og ~33 % av S&amp;P 500. Europas største, ASML, er ~⅐ av Nvidia.</span><span data-en>Mag 7 ≈ 9× Europe's seven largest and ~33% of the S&amp;P 500. Europe's largest, ASML, is ~⅐ of Nvidia.</span></p>
+        </div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:16px"><span data-no>Kilder: Man Group; Deutsche Bank/MarketScreener; SIFMA 2025; EY (2024). Tall i bill. (tusen mrd.) USD.</span><span data-en>Sources: Man Group; Deutsche Bank/MarketScreener; SIFMA 2025; EY (2024). Figures in trillions USD.</span></div>
+    </figure>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>De sju amerikanske teknologigigantene, «Magnificent 7», er til sammen verdt rundt 19 billioner USD, om lag ni ganger Europas sju største børsselskaper (rundt 2,2 bill. USD), og utgjør alene rundt 33 % av S&amp;P 500 [Deutsche Bank via MarketScreener; Man Group]. USAs samlede aksjemarked er verdt rundt 62 billioner USD, om lag halve verdens børsverdi og sju til åtte ganger Europas [SIFMA, 2025]. Ingen europeisk selskap er i billion-dollar-klubben eller blant verdens 20 største, og Europas største, ASML, er om lag én syvendedel av Nvidia [PwC; EY, 2024].</span><span data-en>The seven American tech giants, the 'Magnificent 7', are together worth around USD 19 trillion, about nine times Europe's seven largest listed companies (around USD 2.2 trillion), and alone make up around 33% of the S&amp;P 500 [Deutsche Bank via MarketScreener; Man Group]. The US's total stock market is worth around USD 62 trillion, about half of the world's market value and seven to eight times Europe's [SIFMA, 2025]. No European company is in the trillion-dollar club or among the world's 20 largest, and Europe's largest, ASML, is about one seventh of Nvidia [PwC; EY, 2024].</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Sektorvalget er ikke tilfeldig. Det er i de kapital- og nettverksintensive sektorene, der koordinering betyr mest, at Europa har falt lengst bak. Det er presis diagnosen «Big Push»-teorien handler om.</span><span data-en>The choice of sector is not random. It is in the capital- and network-intensive sectors, where coordination matters most, that Europe has fallen furthest behind. That is precisely the diagnosis 'Big Push' theory is about.</span></p>
+
+    <!-- 2.5 argentina -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">2.5</span><span data-no>Et Big Push for å unngå å bli akterutseilt: lærdommen fra Argentina</span><span data-en>A Big Push to avoid being left behind: the lesson from Argentina</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Teorien sier altså at en stor, troverdig forpliktelse flytter økonomien til den likevekten markedet ikke klarer å koordinere seg til på egen hånd. Spørsmålet handler like mye om vi har råd til å la være som om vi kan vinne.</span><span data-en>The theory thus says that a large, credible commitment moves the economy to the equilibrium the market cannot coordinate to on its own. The question is as much about whether we can afford not to as about whether we can win.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 28px"><span data-no>Historien gir et illustrerende eksempel. Rundt 1910 var Argentina blant verdens ti rikeste land, rikere enn både Frankrike og Tyskland, og uttrykket <em>«riche comme un Argentin»</em> var dagligtale i Paris. Landet hadde fruktbar jord, kapital og innvandring, men en smal, råvarebasert økonomi som aldri klarte overgangen til diversifisert, kunnskapsintensiv industri. Da verden endret seg, ble Argentina sittende fast.</span><span data-en>History offers an illustrative example. Around 1910, Argentina was among the ten richest countries in the world, richer than both France and Germany, and the expression <em>'riche comme un Argentin'</em> was everyday speech in Paris. The country had fertile soil, capital and immigration, but a narrow, commodity-based economy that never managed the transition to a diversified, knowledge-intensive industry. When the world changed, Argentina was left stuck.</span></p>
+
+    <!-- FIG 7 argentina timeline -->
+    <figure style="margin:0 0 14px;background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 30px">
+      <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#7c8c9c;text-transform:uppercase;margin-bottom:4px"><span data-no>Figur 7 · BNP per innbygger som andel av USAs nivå (USA = 100)</span><span data-en>Figure 7 · GDP per capita as a share of the US level (US = 100)</span></figcaption>
+      <div style="font-family:'IBM Plex Serif',serif;font-size:21px;color:#f3efe6;margin-bottom:20px"><span data-no>Argentinas fall — og Norges sprang</span><span data-en>Argentina's fall — and Norway's leap</span></div>
+      <div style="display:flex;gap:20px;margin-bottom:18px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9fb4c6;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:7px"><span style="width:14px;height:3px;background:#c19a4b"></span><span data-no>Norge</span><span data-en>Norway</span></span><span style="display:flex;align-items:center;gap:7px"><span style="width:14px;height:3px;background:#a8553f"></span>Argentina</span><span style="display:flex;align-items:center;gap:7px"><span style="width:14px;height:3px;background:#7fb0d6"></span><span data-no>Storbritannia</span><span data-en>UK</span></span><span style="display:flex;align-items:center;gap:7px"><span style="width:14px;height:3px;background:#2f8f5e"></span>Frankrike</span><span style="display:flex;align-items:center;gap:7px"><span style="width:14px;height:0;border-top:2px dashed #5e7488"></span>USA = 100</span></div>
+      <div style="position:relative;height:220px;width:100%">
+        <div style="position:absolute;left:0;top:8px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5e7488">150</div>
+        <div style="position:absolute;left:0;top:77px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5e7488">100</div>
+        <div style="position:absolute;left:0;top:146px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5e7488">50</div>
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="width:100%;height:220px;display:block">
+          <line x1="0" y1="75" x2="600" y2="75" stroke="#5e7488" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+          <polyline points="{{ argPolyGbr }}" fill="none" stroke="#7fb0d6" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".8"/>
+          <polyline points="{{ argPolyFra }}" fill="none" stroke="#2f8f5e" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".9"/>
+          <polyline points="{{ argPolyArg }}" fill="none" stroke="#a8553f" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+          <polyline points="{{ argPolyNor }}" fill="none" stroke="#c19a4b" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div style="position:absolute;top:0;bottom:0;left:{{ argMarkerPct }}%;width:1px;background:#f3efe6;opacity:.55"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#5e7488;margin-top:8px"><span>1900</span><span>1950</span><span>2000</span><span>2022</span></div>
+      <div style="display:flex;align-items:center;gap:26px;margin-top:24px;padding-top:22px;border-top:1px solid #234058">
+        <div style="font-family:'IBM Plex Serif',serif;font-size:38px;font-weight:600;color:#f3efe6;min-width:110px">{{ argYear }}</div>
+        <div style="display:flex;gap:30px;flex:1">
+          <div><div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7c8c9c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px"><span data-no>Norge</span><span data-en>Norway</span></div><div style="font-family:'IBM Plex Serif',serif;font-size:26px;color:#c19a4b">{{ argNorVal }}<span style="font-size:14px;color:#5e7488"> %</span></div></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7c8c9c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">Argentina</div><div style="font-family:'IBM Plex Serif',serif;font-size:26px;color:#a8553f">{{ argArgVal }}<span style="font-size:14px;color:#5e7488"> %</span></div></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7c8c9c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px"><span data-no>Storbritannia</span><span data-en>UK</span></div><div style="font-family:'IBM Plex Serif',serif;font-size:26px;color:#7fb0d6">{{ argGbrVal }}<span style="font-size:14px;color:#5e7488"> %</span></div></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7c8c9c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">Frankrike</div><div style="font-family:'IBM Plex Serif',serif;font-size:26px;color:#2f8f5e">{{ argFraVal }}<span style="font-size:14px;color:#5e7488"> %</span></div></div>
+        </div>
+      </div>
+      <input type="range" min="1900" max="2022" step="1" value="{{ argYear }}" onInput="{{ setArgYear }}" style="width:100%;margin-top:22px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:16px;line-height:1.5"><span data-no>Kilde: Maddison Project Database 2023 (Bolt &amp; van Zanden), via Our World in Data. Andel av USAs nivå; verdier mellom ankerår er interpolert for illustrasjon.</span><span data-en>Source: Maddison Project Database 2023 (Bolt &amp; van Zanden), via Our World in Data. Share of the US level; values between anchor years are interpolated for illustration.</span></div>
+    </figure>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>I 1913 lå Argentina om lag på fransk nivå og over Norge. I 1950 passerte Norge. I 2022 var Norge rundt 4,8 ganger rikere enn Argentina, og Argentina hadde falt fra rundt 60 % av USAs nivå (1913) til rundt 31 % [Maddison Project Database 2023]. Også Storbritannia og Frankrike har flatet ut rundt 70 prosent av USAs nivå; Europa henger etter fronten, om enn langt mildere enn Argentina. Et rikt land som ikke omstiller seg når teknologien skifter, kan falle varig. Argentinas fall hadde sammensatte årsaker. Institusjonell ustabilitet, makroøkonomisk politikk og handelssjokk spilte alle inn. Den delen som taler direkte til oss, er den manglende overgangen til en bredere, kunnskapsintensiv økonomi. Norge, med sin oljeformue og smale eksportbase, har ingen garanti mot samme skjebne. Et Big Push inn i KI er en forsikring mot å bli vår tids Argentina.</span><span data-en>In 1913, Argentina was roughly at French level and above Norway. In 1950, Norway overtook it. In 2022, Norway was around 4.8 times richer than Argentina, and Argentina had fallen from around 60% of the US level (1913) to around 31% [Maddison Project Database 2023]. The United Kingdom and France have also flattened out around 70 percent of the US level; Europe lags the frontier, though far more mildly than Argentina. A rich country that does not adapt when technology shifts can fall lastingly. Argentina's fall had composite causes. Institutional instability, macroeconomic policy and trade shocks all played a part. The part that speaks directly to us is the missing transition to a broader, knowledge-intensive economy. Norway, with its oil wealth and narrow export base, has no guarantee against the same fate. A Big Push into AI is insurance against becoming the Argentina of our time.</span></p>
+  </section>
+
+  <!-- ============================= DEL 3 ============================= -->
+  <section id="del3" style="max-width:920px;margin:0 auto;padding:70px 36px 0">
+    <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:14px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#c19a4b">Del 3</span>
+      <div style="flex:1;height:1px;background:#1d3550"></div>
+    </div>
+    <h2 style="font-family:'IBM Plex Serif',serif;font-size:46px;font-weight:600;color:#f3efe6;margin:0 0 26px;letter-spacing:-.02em;line-height:1.06"><span data-no>Hvordan gjøre dette i praksis?</span><span data-en>How to do this in practice?</span></h2>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Et godt argument for inngrep krever et godt utformet inngrep. De fleste innvendingene rammer en udisiplinert versjon av ideen. Utformingen under er bygd for å møte dem: et klart mandat, et avkastningskrav som disiplinerer seleksjonen, en styringsmodell på armlengdes avstand, og en innfasing med solnedgang.</span><span data-en>A good argument for intervention requires a well-designed intervention. Most objections hit an undisciplined version of the idea. The design below is built to meet them: a clear mandate, a return requirement that disciplines selection, a governance model at arm's length, and a phase-in with a sunset.</span></p>
+
+    <!-- 3.1 -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">3.1</span><span data-no>Mandat: hva fondet skal og ikke skal gjøre</span><span data-en>Mandate: what the fund should and should not do</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Mandatet må være klart før forvaltningen diskuteres. Målet er å øke den europeiske tilgangen på det som er knapt: regnekraft, modellkapasitet og infrastrukturen rundt dem. Norske nasjonale mestere er ikke poenget. Fondet skal kunne investere i datasentre, kraft- og nettkapasitet for databehandling, halvleder- og brikkeinfrastruktur, grunnmodeller og skytjenester, og i offentlige anskaffelser som bygger slik kapasitet i Europa. Det skal ikke drive generell næringsstøtte, kjøpe seg inn i eksisterende eierandeler for avkastningens skyld alene, eller finansiere kapasitet utenfor Europa. Resultatene måles på tre størrelser: utløst privat kapital per offentlig krone, levert ny kapasitet, og risikojustert finansiell avkastning. Det er disse kriteriene resten av Del 3 er bygd rundt.</span><span data-en>The mandate must be clear before management is discussed. The goal is to increase European access to what is scarce: compute, model capacity and the infrastructure around them. Norwegian national champions are not the point. The fund should be able to invest in data centres, power and grid capacity for computing, semiconductor and chip infrastructure, foundation models and cloud services, and in public procurement that builds such capacity in Europe. It should not run general business support, buy into existing stakes for the sake of return alone, or finance capacity outside Europe. Results are measured on three magnitudes: private capital triggered per public krone, new capacity delivered, and risk-adjusted financial return. It is these criteria the rest of Part 3 is built around.</span></p>
+
+    <!-- 3.2 fund builder -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">3.2</span><span data-no>Avkastningsmål, additionalitet og crowding-in</span><span data-en>Return target, additionality and crowding-in</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>For det første må fondet ha et reelt finansielt avkastningsmål. Det er dette kravet som skiller en investering fra en subsidie, og som holder seleksjonen markedsstyrt. Staten skal sette betingelser og la markedet plukke, blant annet ved å kreve privat medinvestering for hver krone, slik at private bærer en reell del av risikoen. Da blir hver utbetaling samtidig en test. Utløser den offentlige kronen privat kapital som ellers ikke ville kommet? Hvis ja, trekker den inn privat kapital som ellers ville blitt stående, altså <em>crowding in</em>. Det er poenget med et Big Push: signalet frigjør kapitalen som i dag venter.</span><span data-en>First, the fund must have a real financial return target. It is this requirement that separates an investment from a subsidy, and that keeps selection market-driven. The state should set conditions and let the market pick — among other things by requiring private co-investment for every krone, so that private actors bear a real share of the risk. Then each disbursement is also a test. Does the public krone trigger private capital that would not otherwise have come? If yes, it draws in private capital that would otherwise have stood still — that is, <em>crowding in</em>. That is the point of a Big Push: the signal releases the capital that today waits.</span></p>
+
+    <div style="background:#142a40;border:1px solid #1d3550;border-radius:4px;padding:34px 38px 30px;margin-bottom:14px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#c19a4b;text-transform:uppercase;margin-bottom:24px"><span data-no>Interaktiv · utform fondet</span><span data-en>Interactive · design the fund</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px 44px">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:#9fb4c6;margin-bottom:10px"><span><span data-no>Fondsstørrelse</span><span data-en>Fund size</span></span><span style="font-family:'IBM Plex Mono',monospace;color:#f3efe6">{{ fundSizeLbl }} mrd. kr</span></div>
+          <input type="range" min="100" max="1000" step="10" value="{{ fundSize }}" onInput="{{ setFundSize }}" style="width:100%">
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:#9fb4c6;margin:22px 0 10px"><span><span data-no>Privat medinvestering per krone</span><span data-en>Private co-investment per krone</span></span><span style="font-family:'IBM Plex Mono',monospace;color:#c19a4b">{{ fundCrowdLbl }}×</span></div>
+          <input type="range" min="0" max="3" step="0.1" value="{{ fundCrowd }}" onInput="{{ setFundCrowd }}" style="width:100%">
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:#9fb4c6;margin:22px 0 10px"><span><span data-no>Innfasing / solnedgang</span><span data-en>Phase-in / sunset</span></span><span style="font-family:'IBM Plex Mono',monospace;color:#f3efe6">{{ fundSunsetLbl }} <span data-no>år</span><span data-en>yrs</span></span></div>
+          <input type="range" min="3" max="10" step="1" value="{{ fundSunset }}" onInput="{{ setFundSunset }}" style="width:100%">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:14px">
+            <div style="flex:1;background:#0e1d2e;border:1px solid #234058;border-radius:4px;padding:18px"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:#7c8c9c;text-transform:uppercase;margin-bottom:8px"><span data-no>≈ i USD</span><span data-en>≈ in USD</span></div><div style="font-family:'IBM Plex Serif',serif;font-size:30px;font-weight:600;color:#7fb0d6">{{ fundUsd }}<span style="font-size:13px;color:#5e7488"> mrd.</span></div></div>
+            <div style="flex:1;background:#0e1d2e;border:1px solid #234058;border-radius:4px;padding:18px"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:#7c8c9c;text-transform:uppercase;margin-bottom:8px"><span data-no>Utløst privat</span><span data-en>Private triggered</span></div><div style="font-family:'IBM Plex Serif',serif;font-size:30px;font-weight:600;color:#c19a4b">{{ fundPrivate }}<span style="font-size:13px;color:#5e7488"> mrd.</span></div></div>
+          </div>
+          <div style="background:#0e1d2e;border:1px solid #234058;border-radius:4px;padding:18px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:#7c8c9c;text-transform:uppercase"><span data-no>Samlet mobilisert kapasitet</span><span data-en>Total mobilised capacity</span></span><span style="font-family:'IBM Plex Serif',serif;font-size:24px;font-weight:600;color:#f3efe6">{{ fundTotal }} <span style="font-size:12px;color:#5e7488">mrd. kr</span></span></div>
+            <div style="display:flex;height:18px;border-radius:3px;overflow:hidden;background:#1d3550">
+              <div style="width:{{ fundPubPct }}%;height:100%;background:linear-gradient(90deg,#7fb0d6,#356a9f);transition:width .4s ease"></div>
+              <div style="width:{{ fundPrivPct }}%;height:100%;background:#c19a4b;transition:width .4s ease"></div>
+            </div>
+            <div style="display:flex;gap:18px;margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#9fb4c6"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#7fb0d6"></span><span data-no>Offentlig</span><span data-en>Public</span></span><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#c19a4b"></span><span data-no>Privat</span><span data-en>Private</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5e7488;margin-top:20px;line-height:1.5"><span data-no>Illustrasjon. Hovedforslag: 500 mrd. kr (≈ 48 mrd. USD), 1× privat medinvestering. USD-omregning ≈ kr/10,4.</span><span data-en>Illustration. Main proposal: NOK 500bn (≈ USD 48bn), 1× private co-investment. USD conversion ≈ NOK/10.4.</span></div>
+    </div>
+
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:30px 0 22px"><span data-no>Additionalitet må testes på forhånd. Privat medinvestering viser bare interesse; den beviser ikke at kapitalen er additiv. Staten kan utløse medinvestering ganske enkelt ved å forbedre vilkårene eller bære nedsiden i prosjekter private ville finansiert uansett. Vi foreslår derfor fire krav før kapital settes inn. Fondet skal finansiere ny kapasitet, ikke kjøp av eksisterende eierandeler i annenhåndsmarkedet. Private skal gå inn på sammenliknbare vilkår, uten skjult nedsidebeskyttelse. Mobiliseringsgraden, altså utløst privat kapital per offentlig krone, skal publiseres. Og delprogrammer som ikke utløser ny kapasitet, skal avvikles.</span><span data-en>Additionality must be tested in advance. Private co-investment only shows interest; it does not prove that the capital is additional. The state can trigger co-investment quite simply by improving terms or bearing the downside in projects private actors would have financed anyway. We therefore propose four requirements before capital is committed. The fund shall finance new capacity, not the purchase of existing stakes in the secondary market. Private actors shall enter on comparable terms, without hidden downside protection. The mobilisation rate — private capital triggered per public krone — shall be published. And sub-programmes that do not trigger new capacity shall be wound down.</span></p>
+
+    <!-- 3.3 -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">3.3</span><span data-no>Styringsmodellen: hvor fondet bør ligge</span><span data-en>The governance model: where the fund should sit</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Forvaltningen må være profesjonell og på armlengdes avstand fra politikken. Norge har et sterkt utgangspunkt i kompetansen og styringsmodellen til Norges Bank Investment Management (NBIM). Et konsentrert mandat på 500 mrd. i én sektor i én region er likevel ingen liten utskilling, men en stor institusjonell endring som krever en bevisst beslutning. Tre modeller peker seg ut. Den enkleste er et eget lovregulert mandat forvaltet av NBIM, juridisk og regnskapsmessig adskilt fra Oljefondets ordinære portefølje, med eget styre og eget avkastningskrav. Et alternativ er et eget statlig investeringsselskap med NBIM-liknende styringsprinsipper, men utenfor SPU. Et tredje er et EU/EØS-medinvesteringsfond der Norge går inn som ankerinvestor sammen med andre europeiske land.</span><span data-en>Management must be professional and at arm's length from politics. Norway has a strong starting point in the expertise and governance model of Norges Bank Investment Management (NBIM). A concentrated mandate of NOK 500bn in one sector in one region is nonetheless no small carve-out, but a major institutional change requiring a deliberate decision. Three models stand out. The simplest is a separate statutory mandate managed by NBIM, legally and accounting-wise separated from the Oil Fund's ordinary portfolio, with its own board and its own return requirement. An alternative is a separate state investment company with NBIM-like governance principles, but outside the GPFG. A third is an EU/EEA co-investment fund where Norway enters as an anchor investor together with other European countries.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Vi anbefaler den første som førstevalg. Den henter kompetanse og troverdighet fra et etablert miljø, men holder Oljefondets ordinære referanseindeks og politiske uavhengighet urørt ved å være en adskilt, lovregulert konstruksjon med eget mandat og eget styre. Et europeisk medinvesteringsfond er det naturlige neste steget dersom ambisjonen skaleres opp, fordi koordineringssvikten er europeisk i sin natur. Uansett modell må forholdet mellom Stortinget, Finansdepartementet og Norges Bank være eksplisitt regulert, slik at KI-fondet vurderes på egne premisser uten å så tvil om hovedfondets avpolitiserte mandat.</span><span data-en>We recommend the first as the preferred option. It draws expertise and credibility from an established environment, but keeps the Oil Fund's ordinary benchmark and political independence untouched by being a separate, statutory construction with its own mandate and its own board. A European co-investment fund is the natural next step if the ambition is scaled up, because the coordination failure is European in nature. Whatever the model, the relationship between the Storting, the Ministry of Finance and Norges Bank must be explicitly regulated, so that the AI fund is assessed on its own terms without casting doubt on the main fund's depoliticised mandate.</span></p>
+
+    <!-- 3.4 -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">3.4</span><span data-no>Innfasing, geografi, solnedgang og EU-rett</span><span data-en>Phase-in, geography, sunset and EU law</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Kapitalen bør fases inn over flere år, plasseres i Europa utenfor Norge for å unngå innenlandsk inflasjonspress, og følges av en solnedgangsklausul. Virker ikke crowding-in-mekanismen, trappes fondet ned.</span><span data-en>The capital should be phased in over several years, placed in Europe outside Norway to avoid domestic inflationary pressure, and accompanied by a sunset clause. If the crowding-in mechanism does not work, the fund is wound down.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Et europeisk kapasitetsfond møter dessuten EUs regelverk for statsstøtte, offentlige anskaffelser og konkurranse. Disse spørsmålene må håndteres for at forslaget skal være seriøst, selv om vi ikke løser dem her. Innretningen bør utformes slik at investeringene er markedsmessige, og medinvestering på like vilkår med private taler for at de er det, og slik at de styrker den europeiske konkurransen og ikke vrir den. At Norge går inn som finansiell ankerinvestor på linje med private, og fortrinnsvis gjennom et EØS-forankret fond, gjør regelverksrisikoen lettere å håndtere.</span><span data-en>A European capacity fund also meets the EU's rules on state aid, public procurement and competition. These questions must be handled for the proposal to be serious, even if we do not resolve them here. The design should be shaped so that the investments are market-conform — and co-investment on equal terms with private actors argues that they are — and so that they strengthen European competition rather than distort it. That Norway enters as a financial anchor investor on a par with private actors, and preferably through an EEA-anchored fund, makes the regulatory risk easier to handle.</span></p>
+
+    <!-- 3.5 -->
+    <h3 style="font-family:'IBM Plex Serif',serif;font-size:27px;font-weight:600;color:#f3efe6;margin:54px 0 18px"><span style="color:#7fb0d6;font-family:'IBM Plex Mono',monospace;font-size:16px;margin-right:12px">3.5</span><span data-no>En mindre inngripende start: innenfor handlingsregelen</span><span data-en>A less intrusive start: within the fiscal rule</span></h3>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>En mindre institusjonelt krevende variant er å starte innenfor dagens finanspolitiske rammeverk. Handlingsregelen sier at bruken over tid skal følge forventet realavkastning, anslått til tre prosent, og tilpasses konjunktursituasjonen. Den krever ikke at staten bruker nøyaktig tre prosent hvert år. I revidert budsjett for 2026 anslås bruken av fondsmidler til 579 mrd. kroner, tilsvarende 2,7 prosent av SPU ved inngangen til året [Finansdepartementet, revidert budsjett 2026]. Avstanden opp til treprosentsbanen er dermed om lag 0,3 prosentpoeng. Med en fondsverdi på litt over 21 000 mrd. kroner tilsvarer det mer enn 60 mrd. kroner.</span><span data-en>A less institutionally demanding variant is to start within today's fiscal framework. The fiscal rule says that spending over time should follow the expected real return, estimated at three percent, and be adapted to the business cycle. It does not require the state to use exactly three percent every year. In the revised budget for 2026, the use of fund money is estimated at NOK 579 billion, equivalent to 2.7 percent of the GPFG at the start of the year [Ministry of Finance, revised budget 2026]. The distance up to the three-percent path is thus about 0.3 percentage points. With a fund value of a little over NOK 21,000 billion, that corresponds to more than NOK 60 billion.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>«Ubrukte penger» er feil ord. Dette er et rom relativt til treprosentsbanen, og det bør forstås som en engangsramme, ikke en permanent øremerking år for år. Likevel er det stort nok til å gjøre en reell forskjell. En slik ramme kan finansiere en første fase av KI-fondet: langsiktige investeringer i europeisk regnekraft, datasentre, modellkapasitet og offentlige anskaffelser som utløser privat medinvestering. Fordelen er at man ikke trenger å skille ut 500 mrd. kroner fra Oljefondets ordinære portefølje fra dag én. Man kan begynne med en tidsavgrenset ramme, evaluere etter tre til fem år om kapitalen faktisk utløser ny privat investering og ny kapasitet, og først deretter vurdere om et større, separat mandat er nødvendig.</span><span data-en>'Unused money' is the wrong term. This is room relative to the three-percent path, and it should be understood as a one-off envelope, not a permanent earmarking year by year. Yet it is large enough to make a real difference. Such an envelope can finance a first phase of the AI fund: long-term investments in European compute, data centres, model capacity and public procurement that triggers private co-investment. The advantage is that one does not need to carve out NOK 500 billion from the Oil Fund's ordinary portfolio from day one. One can start with a time-limited envelope, evaluate after three to five years whether the capital actually triggers new private investment and new capacity, and only then consider whether a larger, separate mandate is necessary.</span></p>
+    <p style="font-size:18px;line-height:1.78;color:#bccadb;margin:0 0 22px"><span data-no>Tiltaket har en reell kostnad. Bruk av fondsmidler er fortsatt bruk av fondsmidler, og revidert budsjett 2026 viser en budsjettimpuls på 0,9 prosentpoeng selv med et uttak på 2,7 prosent. En første fase bør derfor fases inn og rettes mot europeisk kapasitet og anskaffelser utenfor Norge, slik at presset på norsk økonomi blir begrenset. Dette flytter diskusjonen fra om Norge skal bryte med Oljefondets grunnmodell, til om en del av den forventede realavkastningen bør brukes på strategisk kapasitet i en teknologi som kan bli like viktig for fremtidig produktivitet og beredskap som fysisk infrastruktur.</span><span data-en>The measure has a real cost. Use of fund money is still use of fund money, and the revised budget 2026 shows a fiscal impulse of 0.9 percentage points even with a withdrawal of 2.7 percent. A first phase should therefore be phased in and directed at European capacity and procurement outside Norway, so that the pressure on the Norwegian economy is limited. This shifts the discussion from whether Norway should break with the Oil Fund's basic model, to whether part of the expected real return should be used on strategic capacity in a technology that may become as important for future productivity and preparedness as physical infrastructure.</span></p>
+  </section>
+
+  <!-- ============================= KONKLUSJON ============================= -->
+  <div style="position:relative;margin-top:72px;border-top:1px solid #1d3550;border-bottom:1px solid #1d3550;background:#0b1622">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(11,22,34,.82),rgba(11,22,34,.9)),url('https://images.unsplash.com/photo-1648555394313-494797ad48fc?w=1900&q=72&auto=format&fit=crop');background-size:cover;background-position:center 60%"></div>
+    <section id="konklusjon" style="position:relative;max-width:920px;margin:0 auto;padding:80px 36px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.18em;color:#c19a4b;text-transform:uppercase;margin-bottom:24px"><span data-no>Konklusjon</span><span data-en>Conclusion</span></div>
+      <p style="font-family:'IBM Plex Serif',serif;font-size:25px;line-height:1.56;color:#eef2f6;margin:0;font-weight:400"><span data-no>Vi forvaltet oljen for kommende generasjoner. Den neste suvereniteten handler om regnekraft, modeller og evnen til å bygge kritisk infrastruktur på egne premisser. Vi forsikrer allerede matjorda med en årlig strøm av utbetalinger hvis nåverdi overstiger 900 mrd. kroner, fordi beredskap ikke kan kjøpes i spotmarkedet den dagen verden strammer seg til. KI fortjener den samme beredskapen, og et fond gir i tillegg en oppside som en subsidie aldri kan gi. Et godt utformet fond, med avkastningsmål og profesjonell forvaltning på armlengdes avstand, bryter koordineringssvikten markedet ikke løser selv, og forsikrer oss mot å bli vår tids Argentina. Vi subsidierer jordbruket fordi et land som ikke kan brødfø seg selv, ikke er fritt. Et land som ikke kan tenke selv, er det heller ikke. <span style="color:#c19a4b">Tiden for å så er nå.</span></span><span data-en>We managed the oil for generations to come. The next sovereignty is about compute, models and the ability to build critical infrastructure on our own terms. We already insure our farmland with an annual stream of payments whose present value exceeds NOK 900 billion, because preparedness cannot be bought on the spot market the day the world tightens. AI deserves the same preparedness, and a fund in addition offers an upside that a subsidy can never give. A well-designed fund, with a return target and professional management at arm's length, breaks the coordination failure the market does not solve on its own, and insures us against becoming the Argentina of our time. We subsidise agriculture because a country that cannot feed itself is not free. A country that cannot think for itself is not free either. <span style="color:#c19a4b">The time to sow is now.</span></span></p>
+    </section>
+  </div>
+
+  <!-- ============================= KILDER ============================= -->
+  <section id="kilder" style="max-width:920px;margin:0 auto;padding:72px 36px 0">
+    <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:30px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#c19a4b"><span data-no>Kilder</span><span data-en>Sources</span></span>
+      <div style="flex:1;height:1px;background:#1d3550"></div>
+    </div>
+    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:18px;font-size:15px;line-height:1.65;color:#9fb4c6">
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600"><span data-no>Jordbruksstøtte:</span><span data-en>Agricultural support:</span></strong> Prop. 1 S (Landbruks- og matdepartementet), kap. 1150, budsjettårene 2011/12 til 2025/26, regjeringen.no. OECD, <em>Agricultural Policy Monitoring and Evaluation 2025</em>, <span data-no>Norge-kapittelet</span><span data-en>Norway chapter</span>. Meld. St. 11 (2023–2024) <span data-no>om selvforsyning og beredskap</span><span data-en>on self-sufficiency and preparedness</span>. NIBIO, Totalkalkylen.</li>
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600"><span data-no>KI-selskaper:</span><span data-en>AI companies:</span></strong> Bloomberg, CNBC, TechCrunch (OpenAI $852 mrd./$122 mrd., <span data-no>mars</span><span data-en>March</span> 2026); Anthropic, <em>Series H</em> ($965 mrd., <span data-no>mai</span><span data-en>May</span> 2026); Mistral/CNBC (€11,7 mrd., sep. 2025); Crunchbase <span data-no>og</span><span data-en>and</span> Dealroom (<span data-no>investeringsvolum</span><span data-en>investment volume</span> 2024 til 2025).</li>
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600"><span data-no>Datasentre og regnekraft:</span><span data-en>Data centres and compute:</span></strong> Epoch AI, <em>AI supercomputers — performance share by country</em> (<span data-no>mai</span><span data-en>May</span> 2025); IEA, <em>Energy and AI</em> (2025); Synergy Research Group (2024 til 2025); <span data-no>regjeringens datasenterstrategi</span><span data-en>the government's data-centre strategy</span> (2025).</li>
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600"><span data-no>Produktivitet og investeringsgap:</span><span data-en>Productivity and investment gap:</span></strong> Mario Draghi, <em>The future of European competitiveness</em> (EU-<span data-no>kommisjonen</span><span data-en>Commission</span>, sep. 2024); Stanford HAI, <em>AI Index 2025</em>.</li>
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600"><span data-no>KI-verdikjeden (andeler og BNP):</span><span data-en>The AI value chain (shares and GDP):</span></strong> BEA, <em>Digital Economy Satellite Account</em> (<span data-no>digital økonomi</span><span data-en>digital economy</span> ≈ 10 % <span data-no>av USAs BNP</span><span data-en>of US GDP</span>, 2022); Eurostat, <em>ICT sector – value added</em> (IKT ≈ 5 % <span data-no>av EUs bruttoverdiskaping</span><span data-en>of EU gross value added</span>, 2023); SIA, <em>2025 State of the U.S. Semiconductor Industry</em> <span data-no>og</span><span data-en>and</span> EU Chips Act; Synergy Research Group (2024); IEA, <em>Energy and AI</em> (2025); Epoch AI (2025); PwC, <em>Sizing the Prize</em> (2017).</li>
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600"><span data-no>Markedsverdier:</span><span data-en>Market values:</span></strong> SIFMA, <em>2025 Capital Markets Fact Book</em>; Man Group; Deutsche Bank via MarketScreener; PwC <em>Global Top 100</em>; EY (2024).</li>
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600"><span data-no>Finanspolitikk:</span><span data-en>Fiscal policy:</span></strong> <span data-no>Finansdepartementet</span><span data-en>Ministry of Finance</span>, <em>Revidert nasjonalbudsjett 2026</em> (<span data-no>mai</span><span data-en>May</span> 2026): <span data-no>bruk av fondsmidler 579 mrd. kroner, 2,7 % av SPU, budsjettimpuls 0,9 prosentpoeng; SPU-verdi om lag 21 258 mrd. kroner ved inngangen til 2026</span><span data-en>fund spending NOK 579bn, 2.7% of GPFG, fiscal impulse 0.9pp; GPFG value about NOK 21,258bn at the start of 2026</span>.</li>
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600">Argentina:</strong> Maddison Project Database 2023 (Bolt &amp; van Zanden), via Our World in Data; <span data-no>kryssjekket mot</span><span data-en>cross-checked against</span> Penn World Table 10.01. E. Glaeser, R. Di Tella &amp; L. Llach (2017), «Introduction to Argentine exceptionalism», <em>Latin American Economic Review</em> 26.</li>
+      <li style="padding-left:18px;border-left:2px solid #234058"><strong style="color:#e6edf3;font-weight:600"><span data-no>Teori:</span><span data-en>Theory:</span></strong> P. Rosenstein-Rodan (1943); K. Murphy, A. Shleifer &amp; R. Vishny (1989), «Industrialization and the Big Push», <em>JPE</em>; P. Kline &amp; E. Moretti (2014), <em>QJE</em> 129(1); R. Juhász, N. Lane &amp; D. Rodrik (2024), «The New Economics of Industrial Policy», <em>Annual Review of Economics</em> 16.</li>
+    </ul>
+    <p style="font-size:13.5px;font-style:italic;color:#6f8499;margin:28px 0 0;line-height:1.6"><span data-no>Alle finansielle tall gjelder unoterte selskaper og er dateringssensitive (juni 2026). «Inntektsrate» er siste måned annualisert, ikke revidert årsregnskap.</span><span data-en>All financial figures concern unlisted companies and are date-sensitive (June 2026). 'Revenue rate' is the latest month annualised, not audited annual accounts.</span></p>
+  </section>
+
+  <!-- footer -->
+  <footer style="max-width:1180px;margin:80px auto 0;padding:34px 36px 60px;border-top:1px solid #1d3550;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px">
+    <div style="font-family:'IBM Plex Serif',serif;font-size:18px;color:#f3efe6">KI-fondet <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5e7488;margin-left:10px">ki-fondet.no</span></div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5e7488">Andreas Ravndal Kostøl &amp; Fabian Nøst Harang · 17.06.2026</div>
+  </footer>
+
+  <!-- ANCHOR-END -->
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    lang: 'no',
+    npvAnnual: 29.7, npvRate: 3.0,
+    labsMetric: 'val',
+    computeMetric: 'ai',
+    fundSize: 500, fundCrowd: 1.0, fundSunset: 5,
+    argYear: 2022,
+    pushStrength: 30, pushTipped: false,
+  };
+  fmt(n, dec = 0) {
+    try { return Number(n).toLocaleString('nb-NO', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+    catch (e) { return String(n); }
+  }
+  L(no, en) { return this.state.lang === 'en' ? en : no; }
+
+  // ---- Argentina dataset (share of US = 100), illustrative of Maddison Project Database 2023
+  argData() {
+    return {
+      years: [1900,1913,1929,1950,1973,1990,2000,2010,2018,2022],
+      nor:   [40,  44,  47,  56,  68,  80,  118, 158, 153, 151],
+      gbr:   [94,  81,  73,  72,  72,  72,  70,  71,  70,  67],
+      fra:   [57,  55,  63,  55,  77,  76,  73,  74,  70,  67],
+      arg:   [57,  60,  58,  52,  47,  27,  31,  38,  33,  31],
+    };
+  }
+  interp(xs, ys, x) {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length-1]) return ys[ys.length-1];
+    for (let i=0;i<xs.length-1;i++){ if (x>=xs[i] && x<=xs[i+1]){ const t=(x-xs[i])/(xs[i+1]-xs[i]); return ys[i]+t*(ys[i+1]-ys[i]); } }
+    return ys[ys.length-1];
+  }
+  poly(key) {
+    const d = this.argData(); const x0=1900, x1=2022, W=600, H=200, vmax=160;
+    const ys = d[key];
+    return d.years.map((yr,i)=>{ const px=((yr-x0)/(x1-x0))*W; const py=H-(ys[i]/vmax)*H; return px.toFixed(1)+','+py.toFixed(1); }).join(' ');
+  }
+
+  renderVals() {
+    const s = this.state;
+    const r = s.npvRate/100;
+    const perp = s.npvAnnual / r;
+    const npv30 = s.npvAnnual * (1 - Math.pow(1+r, -30)) / r;
+
+    // labs
+    const labsVals = { val: { A:965, O:852, M:14, max:1000 }, rev: { A:47, O:25, M:0.4, max:50 } };
+    const lv = labsVals[s.labsMetric]; const H=210;
+    const labsNote = s.labsMetric === 'val'
+      ? this.L('Anthropic alene er verdt om lag 69 ganger så mye som Mistral. Et norsk fond på Europas nivå kan være utslagsgivende.',
+               'Anthropic alone is worth about 69 times Mistral. A Norwegian fund at Europe\u2019s level could be decisive.')
+      : this.L('På inntektsrate er gapet om lag 118 ganger: Anthropic ~47 mot Mistrals ~0,4 mrd. USD.',
+               'On revenue rate the gap is about 118 times: Anthropic ~47 vs Mistral\u2019s ~0.4 USD bn.');
+
+    // compute explorer
+    const ai = { USA:75, CHN:20, EU:5, NOR:1.8, USAl:'~75 %', CHNl:'nr. 2', EUl:'~5 %', NORl:'1,8 %' };
+    const pow = { USA:45, CHN:25, EU:15, NOR:0.8, USAl:'45 %', CHNl:'25 %', EUl:'15 %', NORl:'<1 %' };
+    const cm = s.computeMetric === 'ai' ? ai : pow;
+    const computeTitle = s.computeMetric === 'ai'
+      ? this.L('KI-regnekraft: USA har tre fjerdedeler','AI compute: the US has three quarters')
+      : this.L('Datasenter-strøm, 2024','Datacenter power, 2024');
+    const computeSrc = s.computeMetric === 'ai'
+      ? this.L('Kilde: Epoch AI, mai 2025. Datasettet dekker kun ~10\u201320 % av all KI-compute; landandeler kan avvike med flere prosentpoeng. Norge: 1,8 %, mer enn Japan.',
+               'Source: Epoch AI, May 2025. The dataset covers only ~10\u201320% of all AI compute; country shares may differ by several points. Norway: 1.8%, more than Japan.')
+      : this.L('Kilde: IEA, Energy and AI, 2025. Andel av datasentrenes strømforbruk, 2024.',
+               'Source: IEA, Energy and AI, 2025. Share of data-centre power consumption, 2024.');
+
+    // big push (double-well)
+    const curveX = [0,10,18,30,42,50,58,70,82,92,100];
+    const curveY = [95,130,150,120,80,62,80,118,150,120,92];
+    const ip = (x)=>{ if(x<=curveX[0])return curveY[0]; if(x>=curveX[curveX.length-1])return curveY[curveY.length-1]; for(let i=0;i<curveX.length-1;i++){ if(x>=curveX[i]&&x<=curveX[i+1]){ const t=(x-curveX[i])/(curveX[i+1]-curveX[i]); return curveY[i]+t*(curveY[i+1]-curveY[i]); } } return curveY[0]; };
+    const tipped = s.pushStrength >= 55;
+    const ballX = tipped ? 82 : (18 + (s.pushStrength/55)*27);
+    const ballY = ip(ballX);
+    const pushCurve = curveX.map((x,i)=> ((x/100)*600).toFixed(1)+','+curveY[i].toFixed(1)).join(' ');
+    const pushState = tipped
+      ? this.L('Høy likevekt — alle investerer','High equilibrium — everyone invests')
+      : this.L('Lav likevekt — alle venter','Low equilibrium — everyone waits');
+
+    // argentina
+    const ad = this.argData();
+    const argMarker = ((s.argYear-1900)/122)*100;
+
+    // fund builder
+    const fundUsd = s.fundSize/10.42;
+    const fundPrivate = s.fundSize*s.fundCrowd;
+    const fundTotal = s.fundSize*(1+s.fundCrowd);
+
+    const act = (on) => on ? '#356a9f' : 'transparent';
+    const actfg = (on) => on ? '#f3efe6' : '#86a0b6';
+
+    return {
+      langClass: s.lang === 'en' ? 'lng-en' : '',
+      setNo: () => this.setState({ lang: 'no' }),
+      setEn: () => this.setState({ lang: 'en' }),
+
+      // NPV
+      npvAnnual: s.npvAnnual, npvRate: s.npvRate,
+      npvAnnualLbl: this.fmt(s.npvAnnual, 1), npvRateLbl: this.fmt(s.npvRate, 1),
+      npvPerp: this.fmt(Math.round(perp)), npv30: this.fmt(Math.round(npv30)),
+      setNpvAnnual: (e) => this.setState({ npvAnnual: +e.target.value }),
+      setNpvRate: (e) => this.setState({ npvRate: +e.target.value }),
+
+      // labs
+      labsA: this.fmt(lv.A, s.labsMetric==='rev'?1:0).replace('.',','), labsO: this.fmt(lv.O, s.labsMetric==='rev'?1:0), labsM: this.fmt(lv.M, s.labsMetric==='rev'?1:0),
+      labsAh: Math.max(3,(lv.A/lv.max)*H), labsOh: Math.max(3,(lv.O/lv.max)*H), labsMh: Math.max(3,(lv.M/lv.max)*H),
+      labsNote,
+      setLabsVal: () => this.setState({ labsMetric:'val' }), setLabsRev: () => this.setState({ labsMetric:'rev' }),
+      labsValBg: act(s.labsMetric==='val'), labsValFg: actfg(s.labsMetric==='val'),
+      labsRevBg: act(s.labsMetric==='rev'), labsRevFg: actfg(s.labsMetric==='rev'),
+
+      // compute
+      cUSA: cm.USA, cCHN: cm.CHN, cEU: cm.EU, cNOR: cm.NOR,
+      cUSAl: cm.USAl, cCHNl: cm.CHNl, cEUl: cm.EUl, cNORl: cm.NORl,
+      computeTitle, computeSrc,
+      setComputeAi: () => this.setState({ computeMetric:'ai' }), setComputePow: () => this.setState({ computeMetric:'pow' }),
+      cAiBg: act(s.computeMetric==='ai'), cAiFg: actfg(s.computeMetric==='ai'),
+      cPowBg: act(s.computeMetric==='pow'), cPowFg: actfg(s.computeMetric==='pow'),
+
+      // big push
+      pushStrength: s.pushStrength, setPush: (e)=>this.setState({ pushStrength:+e.target.value }),
+      pushCurve, ballLeftPct: ballX, ballTopPx: ballY-9, pushState, pushBallColor: tipped ? '#c19a4b' : '#7fb0d6',
+
+      // argentina
+      argYear: s.argYear, setArgYear: (e)=>this.setState({ argYear:+e.target.value }),
+      argPolyArg: this.poly('arg'), argPolyNor: this.poly('nor'), argPolyGbr: this.poly('gbr'), argPolyFra: this.poly('fra'),
+      argMarkerPct: argMarker,
+      argArgVal: Math.round(this.interp(ad.years, ad.arg, s.argYear)),
+      argNorVal: Math.round(this.interp(ad.years, ad.nor, s.argYear)),
+      argGbrVal: Math.round(this.interp(ad.years, ad.gbr, s.argYear)),
+      argFraVal: Math.round(this.interp(ad.years, ad.fra, s.argYear)),
+
+      // fund builder
+      fundSize: s.fundSize, fundCrowd: s.fundCrowd, fundSunset: s.fundSunset,
+      setFundSize: (e)=>this.setState({ fundSize:+e.target.value }),
+      setFundCrowd: (e)=>this.setState({ fundCrowd:+e.target.value }),
+      setFundSunset: (e)=>this.setState({ fundSunset:+e.target.value }),
+      fundSizeLbl: this.fmt(s.fundSize), fundUsd: this.fmt(Math.round(fundUsd)),
+      fundCrowdLbl: this.fmt(s.fundCrowd,1), fundSunsetLbl: s.fundSunset,
+      fundPrivate: this.fmt(Math.round(fundPrivate)), fundTotal: this.fmt(Math.round(fundTotal)),
+      fundPubPct: 100/(1+s.fundCrowd), fundPrivPct: 100*s.fundCrowd/(1+s.fundCrowd),
+    };
+  }
+}
+</script>
+</body>
+</html>
